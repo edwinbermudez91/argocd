@@ -1,0 +1,13 @@
+---
+extends: default
+
+ignore:
+  - ".github/workflows/**"
+
+rules:
+  line-length: disable
+  document-start: disable
+  truthy: disable
+  comments: disable
+  empty-lines: disable
+  new-line-at-end-of-file: disable

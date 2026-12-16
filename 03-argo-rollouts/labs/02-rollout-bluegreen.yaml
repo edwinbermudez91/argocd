@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubecafe-active
+  namespace: aula
+spec:
+  selector:
+    app: kubecafe-bg
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubecafe-preview
+  namespace: aula
+spec:
+  selector:
+    app: kubecafe-bg
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: kubecafe-bg
+  namespace: aula
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kubecafe-bg
+  template:
+    metadata:
+      labels:
+        app: kubecafe-bg
+    spec:
+      containers:
+        - name: web
+          image: argoproj/rollouts-demo:blue
+          ports:
+            - containerPort: 8080
+  strategy:
+    blueGreen:
+      activeService: kubecafe-active
+      previewService: kubecafe-preview
+      autoPromotionEnabled: false

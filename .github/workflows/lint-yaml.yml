@@ -1,0 +1,35 @@
+name: 🔍 Validar YAML y Scripts
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Lint YAML y Bash
+    runs-on: ubuntu-24.04
+    steps:
+      - name: 📥 Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: 🐍 Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: 📦 Instalar yamllint
+        run: pip install yamllint
+
+      - name: 🧪 Validar manifiestos YAML
+        run: yamllint -c .yamllint.yml .
+
+      - name: ⚙️ Validar sintaxis Bash
+        run: |
+          for f in *.sh; do
+            bash -n "$f"
+          done

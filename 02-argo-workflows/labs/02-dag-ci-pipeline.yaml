@@ -1,0 +1,46 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: kubecafe-dag-ci-
+  namespace: argo
+spec:
+  entrypoint: ci-dag
+  templates:
+    - name: ci-dag
+      dag:
+        tasks:
+          - name: lint
+            template: paso
+            arguments:
+              parameters:
+                - name: nombre
+                  value: "Lint YAML & Helm"
+          - name: test
+            template: paso
+            arguments:
+              parameters:
+                - name: nombre
+                  value: "Unit Tests"
+          - name: build
+            dependencies: [lint, test]
+            template: paso
+            arguments:
+              parameters:
+                - name: nombre
+                  value: "Build & Push OCI Image"
+          - name: notify
+            dependencies: [build]
+            template: paso
+            arguments:
+              parameters:
+                - name: nombre
+                  value: "Notificar despliegue listo"
+
+    - name: paso
+      inputs:
+        parameters:
+          - name: nombre
+      container:
+        image: busybox:1.36
+        command: ["sh", "-c"]
+        args: ["echo 'Ejecutando: {{inputs.parameters.nombre}}' && sleep 1"]

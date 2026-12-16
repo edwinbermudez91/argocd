@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: sensor-disparar-workflow
+  namespace: argo-events
+spec:
+  dependencies:
+    - name: dep-pedido
+      eventSourceName: webhook-kubecafe
+      eventName: pedido
+  triggers:
+    - template:
+        name: lanzar-workflow-kubecafe
+        k8s:
+          operation: create
+          source:
+            resource:
+              apiVersion: argoproj.io/v1alpha1
+              kind: Workflow
+              metadata:
+                generateName: evento-kubecafe-
+                namespace: argo
+              spec:
+                entrypoint: imprimir
+                templates:
+                  - name: imprimir
+                    container:
+                      image: busybox:1.36
+                      command: ["sh", "-c"]
+                      args: ["echo 'Evento recibido por Argo Events -> Workflow disparado!'"]

@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: kubecafe-canary
+  namespace: aula
+spec:
+  replicas: 4
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels:
+      app: kubecafe-canary
+  template:
+    metadata:
+      labels:
+        app: kubecafe-canary
+    spec:
+      containers:
+        - name: web
+          image: argoproj/rollouts-demo:blue
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 10m
+            limits:
+              memory: 64Mi
+              cpu: 50m
+  strategy:
+    canary:
+      steps:
+        - setWeight: 25
+        - pause: {duration: 30s}
+        - setWeight: 50
+        - pause: {} # Pausa indefinida hasta promover manualmente: kubectl argo rollouts promote kubecafe-canary
+        - setWeight: 100

@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: kubecafe-steps-
+  namespace: argo
+spec:
+  entrypoint: pipeline-principal
+  templates:
+    - name: pipeline-principal
+      steps:
+        - - name: preparar-grano
+            template: tarea-echo
+            arguments:
+              parameters:
+                - name: mensaje
+                  value: "1. Tostando grano de café"
+        - - name: pruebas-unitarias
+            template: tarea-echo
+            arguments:
+              parameters:
+                - name: mensaje
+                  value: "2a. Validando manifiestos YAML (paralelo)"
+          - name: escaneo-seguridad
+            template: tarea-echo
+            arguments:
+              parameters:
+                - name: mensaje
+                  value: "2b. Escaneando imagen con Trivy (paralelo)"
+        - - name: empaquetar
+            template: tarea-echo
+            arguments:
+              parameters:
+                - name: mensaje
+                  value: "3. Empaquetando artefacto final"
+
+    - name: tarea-echo
+      inputs:
+        parameters:
+          - name: mensaje
+      container:
+        image: busybox:1.36
+        command: ["sh", "-c"]
+        args: ["echo \"{{inputs.parameters.mensaje}}\" && sleep 1"]

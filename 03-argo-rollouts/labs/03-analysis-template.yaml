@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: tasa-exito-http
+  namespace: aula
+spec:
+  args:
+    - name: service-name
+  metrics:
+    - name: smoke-check
+      interval: 15s
+      count: 3
+      successCondition: result == "200"
+      failureLimit: 1
+      provider:
+        web:
+          url: "http://{{args.service-name}}.aula.svc.cluster.local/"
+          jsonPath: "{$.status}"

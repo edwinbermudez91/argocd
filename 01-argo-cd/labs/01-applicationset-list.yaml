@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: guestbook-entornos
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - entorno: dev
+            replicas: "1"
+          - entorno: staging
+            replicas: "2"
+  template:
+    metadata:
+      name: 'guestbook-{{.entorno}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/argoproj/argocd-example-apps.git
+        targetRevision: 8088f4c0d970abb09e250248cc97e35623447cb5
+        path: guestbook
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'aula-{{.entorno}}'
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true

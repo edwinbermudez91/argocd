@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: plantilla-saludo-capa
+  namespace: argo
+spec:
+  entrypoint: saludar
+  arguments:
+    parameters:
+      - name: estudiante
+        value: "Comunidad Cloud Native"
+  templates:
+    - name: saludar
+      inputs:
+        parameters:
+          - name: estudiante
+      container:
+        image: busybox:1.36
+        command: ["sh", "-c"]
+        args: ["echo 'Hola {{inputs.parameters.estudiante}}, preparando certificación CAPA!'"]
