@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./recursos/img/hero-banner-capa.jpg" width="100%" alt="De Cero a CAPA con Argo — Guía de Estudio y Laboratorios Prácticos para la Certificación CNCF CAPA" />
+<img src="./recursos/img/portada-capa-marfil.png" width="100%" alt="De Cero a CAPA con Argo — Guía de Estudio y Laboratorios Prácticos para la Certificación CNCF CAPA" />
 
 <br><br>
 
@@ -79,19 +79,23 @@
 
 ## 🗺️ Arquitectura del Ecosistema Argo
 
-```mermaid
-flowchart LR
-    EV["⚡ Argo Events<br/>(12% · EventSource → EventBus → Sensor)"] -->|Dispara| WF["⚙️ Argo Workflows<br/>(36% · CI / DAG / Steps)"]
-    WF -->|Actualiza manifiestos| GIT["📦 Git<br/>(Fuente de Verdad)"]
-    GIT -->|Reconcilia| CD["🔄 Argo CD<br/>(34% · GitOps Sync & Health)"]
-    CD -->|Despliega| RO["🚀 Argo Rollouts<br/>(18% · Canary / Blue-Green)"]
+![Events inicia un Workflow que actualiza Git. Argo CD sincroniza el Rollout y Rollouts gestiona la actualización en Kubernetes.](./recursos/diagramas/ecosistema.svg)
 
-    style EV fill:#0F172A,stroke:#A855F7,color:#F8FAFC
-    style WF fill:#0F172A,stroke:#326CE5,color:#F8FAFC
-    style GIT fill:#0F172A,stroke:#38BDF8,color:#F8FAFC
-    style CD fill:#0F172A,stroke:#EF7B4D,color:#F8FAFC
-    style RO fill:#0F172A,stroke:#10B981,color:#F8FAFC
+<details>
+<summary>Ver diagrama en Mermaid</summary>
+
+```mermaid
+flowchart TD
+    E["Argo Events · 12 %"] -->|Inicia| W["Argo Workflows · 36 %"]
+    W -->|Publica manifiestos| G["Git"]:::foco
+    G -->|Estado deseado| C["Argo CD · 34 %"]
+    C -->|Aplica el Rollout| R["Argo Rollouts · 18 %"]
+    R --> K["Kubernetes"]
+    classDef default fill:#E4F0FA,stroke:#14609A,color:#102949
+    classDef foco fill:#FFE4D0,stroke:#BC420D,color:#762704
 ```
+
+</details>
 
 ---
 

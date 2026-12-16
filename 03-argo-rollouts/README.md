@@ -17,25 +17,27 @@
 
 ### Flujo de Estrategias (Canary vs Blue-Green)
 
+![Canary avanza del 25 al 50 y al 100 por ciento. En blue-green se valida previewService y se promueve la versión a activeService.](../recursos/diagramas/rollouts.svg)
+
+<details>
+<summary>Ver diagrama en Mermaid</summary>
+
 ```mermaid
-flowchart LR
-    subgraph CANARY["🐤 Estrategia Canary"]
-        C1["setWeight: 25%"] --> C2["pause: 30s"]
-        C2 --> C3["AnalysisRun<br/>(Prometheus / Web)"]
-        C3 -->|OK| C4["setWeight: 100%"]
-        C3 -->|Fallo| C5["Abort & Rollback"]
+flowchart TD
+    subgraph Canary
+        A["25 %"] -->|Pausa de 30 s| B["50 %"]:::foco
+        B -->|Promoción manual| C["100 %"]
     end
-
-    subgraph BG["🔵🟢 Estrategia Blue-Green"]
-        B1["activeService (Blue)"]
-        B2["previewService (Green)"]
-        B2 -->|autoPromotionEnabled: false| B3["Validación / Promote"]
-        B3 --> B1
+    subgraph BlueGreen["Blue-green"]
+        D["activeService · estable"] --> F["Promoción manual"]:::foco
+        E["previewService · candidata"] -->|Validar| F
+        F --> G["activeService · nueva versión"]
     end
-
-    style CANARY fill:#0B1120,stroke:#10B981,color:#F8FAFC
-    style BG fill:#0B1120,stroke:#326CE5,color:#F8FAFC
+    classDef default fill:#E4F0FA,stroke:#14609A,color:#102949
+    classDef foco fill:#FFE4D0,stroke:#BC420D,color:#762704
 ```
+
+</details>
 
 ### Puntos Clave de Examen
 - **Canary sin Traffic Router vs con Traffic Router:**

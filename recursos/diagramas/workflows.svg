@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" width="960" height="504" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title"><title id="title">Plantillas y dependencias de un Workflow</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#14609A"/></marker></defs>
+<rect x="0" y="0" width="960" height="504" rx="12" fill="#FFF8EB" stroke="none"/>
+<rect x="30" y="28" width="6" height="31" rx="2" fill="#F46018" stroke="none"/>
+<text x="52" y="53" text-anchor="start" font-size="28" font-weight="700" fill="#102949">Plantillas y dependencias de un Workflow</text>
+<text x="930" y="50" text-anchor="end" font-size="16" font-weight="700" fill="#BC420D">CAPA   /   02</text>
+<text x="30" y="100" text-anchor="start" font-size="19" font-weight="400" fill="#102949">spec.entrypoint selecciona la plantilla inicial. Cada plantilla define cómo se ejecuta una tarea.</text>
+<rect x="30" y="126" width="168" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="114.0" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#14609A">steps</text>
+<text x="114.0" y="187" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Grupos de pasos</text>
+<rect x="213" y="126" width="168" height="84" rx="12" fill="#FFE4D0" stroke="#BC420D"/>
+<text x="297.0" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#BC420D">dag</text>
+<text x="297.0" y="187" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Dependencias</text>
+<rect x="396" y="126" width="168" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="480.0" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#14609A">container / script</text>
+<text x="480.0" y="187" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Ejecutar código</text>
+<rect x="579" y="126" width="168" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="663.0" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#14609A">resource</text>
+<text x="663.0" y="187" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Operar en K8s</text>
+<rect x="762" y="126" width="168" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="846.0" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#14609A">suspend</text>
+<text x="846.0" y="187" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Esperar una señal</text>
+<text x="30" y="264" text-anchor="start" font-size="16" font-weight="700" fill="#BC420D">DAG DEL LABORATORIO</text>
+<rect x="30" y="289" width="220" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="140.0" y="323" text-anchor="middle" font-size="21" font-weight="700" fill="#14609A">lint</text>
+<text x="140.0" y="350" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Validar archivos</text>
+<rect x="30" y="392" width="220" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="140.0" y="426" text-anchor="middle" font-size="21" font-weight="700" fill="#14609A">test</text>
+<text x="140.0" y="453" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Ejecutar pruebas</text>
+<rect x="370" y="340" width="220" height="84" rx="12" fill="#FFE4D0" stroke="#BC420D"/>
+<text x="480.0" y="374" text-anchor="middle" font-size="21" font-weight="700" fill="#BC420D">build</text>
+<text x="480.0" y="401" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Requiere ambas tareas</text>
+<rect x="710" y="340" width="220" height="84" rx="12" fill="#DBF3E9" stroke="#096858"/>
+<text x="820.0" y="374" text-anchor="middle" font-size="21" font-weight="700" fill="#096858">notify</text>
+<text x="820.0" y="401" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Depende de build</text>
+<path d="M250 331H307V382H366" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<path d="M250 434H307V382H366" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<path d="M590 382H706" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+</svg>

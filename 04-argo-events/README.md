@@ -8,19 +8,23 @@
 
 ### Arquitectura de Argo Events
 
-```mermaid
-flowchart LR
-    EXT["🌐 Fuente Externa<br/>(Webhook, GitHub, S3, Kafka, Cron)"] --> ES["📡 EventSource<br/>(Escucha y publica eventos)"]
-    ES -->|CloudEvents| EB["🚌 EventBus<br/>(NATS JetStream / Kafka)"]
-    EB -->|Suscripción| SEN["🧠 Sensor<br/>(Evalúa dependencies & filters)"]
-    SEN -->|Dispara| TRG["🚀 Trigger<br/>(Workflow, K8s, HTTP, Slack)"]
+![POST /pedido llega al EventSource, viaja por NATS y satisface la dependencia dep-pedido del Sensor. El trigger crea un Workflow en argo.](../recursos/diagramas/events.svg)
 
-    style EXT fill:#0F172A,stroke:#94A3B8,color:#F8FAFC
-    style ES fill:#0F172A,stroke:#A855F7,color:#F8FAFC
-    style EB fill:#0F172A,stroke:#38BDF8,color:#F8FAFC
-    style SEN fill:#0F172A,stroke:#EF7B4D,color:#F8FAFC
-    style TRG fill:#0F172A,stroke:#10B981,color:#F8FAFC
+<details>
+<summary>Ver diagrama en Mermaid</summary>
+
+```mermaid
+flowchart TD
+    P["POST /pedido · puerto 12000"] --> E["EventSource · webhook-kubecafe"]
+    E -->|Evento pedido| B["EventBus · NATS"]
+    B --> S["Sensor · dep-pedido"]:::foco
+    S --> T["Trigger · k8s create"]
+    T --> W["Workflow · namespace argo"]
+    classDef default fill:#E4F0FA,stroke:#14609A,color:#102949
+    classDef foco fill:#FFE4D0,stroke:#BC420D,color:#762704
 ```
+
+</details>
 
 | Componente | Función exacta en CAPA |
 | :--- | :--- |

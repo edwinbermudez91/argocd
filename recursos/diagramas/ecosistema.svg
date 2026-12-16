@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 398" width="960" height="398" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title"><title id="title">Del evento al despliegue</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#14609A"/></marker></defs>
+<rect x="0" y="0" width="960" height="398" rx="12" fill="#FFF8EB" stroke="none"/>
+<rect x="30" y="28" width="6" height="31" rx="2" fill="#F46018" stroke="none"/>
+<text x="52" y="53" text-anchor="start" font-size="28" font-weight="700" fill="#102949">Del evento al despliegue</text>
+<text x="930" y="50" text-anchor="end" font-size="16" font-weight="700" fill="#BC420D">CAPA   /   00</text>
+<rect x="30" y="94" width="250" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="155.0" y="128" text-anchor="middle" font-size="19" font-weight="700" fill="#14609A">Argo Events · 12 %</text>
+<text x="155.0" y="155" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Recibe un webhook</text>
+<rect x="355" y="94" width="250" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="480.0" y="128" text-anchor="middle" font-size="19" font-weight="700" fill="#14609A">Argo Workflows · 36 %</text>
+<text x="480.0" y="155" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Ejecuta las pruebas</text>
+<rect x="680" y="94" width="250" height="84" rx="12" fill="#FFE4D0" stroke="#BC420D"/>
+<text x="805.0" y="128" text-anchor="middle" font-size="19" font-weight="700" fill="#BC420D">Git</text>
+<text x="805.0" y="155" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Guarda la versión deseada</text>
+<rect x="680" y="250" width="250" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="805.0" y="284" text-anchor="middle" font-size="19" font-weight="700" fill="#14609A">Argo CD · 34 %</text>
+<text x="805.0" y="311" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Sincroniza el Rollout</text>
+<rect x="355" y="250" width="250" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="480.0" y="284" text-anchor="middle" font-size="19" font-weight="700" fill="#14609A">Argo Rollouts · 18 %</text>
+<text x="480.0" y="311" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Controla la promoción</text>
+<rect x="30" y="250" width="250" height="84" rx="12" fill="#DBF3E9" stroke="#096858"/>
+<text x="155.0" y="284" text-anchor="middle" font-size="19" font-weight="700" fill="#096858">Kubernetes</text>
+<text x="155.0" y="311" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Ejecuta la nueva versión</text>
+<path d="M280 136h71" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<path d="M355 292h-71" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<path d="M605 136h71" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<path d="M680 292h-71" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<path d="M805 178v68" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<text x="790" y="219" text-anchor="end" font-size="16" font-weight="700" fill="#14609A">lee</text>
+<text x="480" y="372" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Ejemplo de integración con publicación en Git. Los porcentajes indican el peso de cada dominio en CAPA.</text>
+</svg>

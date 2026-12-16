@@ -14,21 +14,24 @@
 
 ### Arquitectura Interna de Argo CD
 
-```mermaid
-flowchart LR
-    GIT["📦 Repositorio Git<br/>(Estado Deseado)"] -->|Clona / Renderiza| REPO["🧩 argocd-repo-server<br/>(Helm / Kustomize / YAML)"]
-    USER["👩‍💻 Dev / CLI / UI"] -->|API / gRPC| API["🌐 argocd-server<br/>(API, UI, SSO, RBAC)"]
-    API -->|Lee / Escribe CRDs| K8S["☸️ Kubernetes API<br/>(Application, AppProject)"]
-    REPO -->|Manifiestos| CTRL["⚙️ argocd-application-controller<br/>(Reconciliación & Sync)"]
-    CTRL <-->|Compara Live vs Desired| K8S
-    APPSET["🧬 ApplicationSet Controller<br/>(Generadores List/Git/Cluster)"] -->|Genera Applications| K8S
+![El controlador compara manifiestos de Git con el estado de Kubernetes. El servidor y ApplicationSet gestionan recursos mediante la API.](../recursos/diagramas/argo-cd.svg)
 
-    style GIT fill:#0F172A,stroke:#EF7B4D,color:#F8FAFC
-    style REPO fill:#0F172A,stroke:#38BDF8,color:#F8FAFC
-    style API fill:#0F172A,stroke:#326CE5,color:#F8FAFC
-    style CTRL fill:#0F172A,stroke:#10B981,color:#F8FAFC
-    style APPSET fill:#0F172A,stroke:#A855F7,color:#F8FAFC
+<details>
+<summary>Ver diagrama en Mermaid</summary>
+
+```mermaid
+flowchart TD
+    G["Git"] --> R["argocd-repo-server"]
+    R -->|Manifiestos| C["argocd-application-controller"]:::foco
+    C <-->|Observa y sincroniza| K["API de Kubernetes"]
+    U["CLI o interfaz web"] --> S["argocd-server"]
+    S <--> K
+    A["Controlador de ApplicationSet"] -->|Crea Applications| K
+    classDef default fill:#E4F0FA,stroke:#14609A,color:#102949
+    classDef foco fill:#FFE4D0,stroke:#BC420D,color:#762704
 ```
+
+</details>
 
 | Componente | Responsabilidad clave |
 | :--- | :--- |

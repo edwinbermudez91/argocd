@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 475" width="960" height="475" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title"><title id="title">Cómo se reconcilia una aplicación</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#14609A"/></marker></defs>
+<rect x="0" y="0" width="960" height="475" rx="12" fill="#FFF8EB" stroke="none"/>
+<rect x="30" y="28" width="6" height="31" rx="2" fill="#F46018" stroke="none"/>
+<text x="52" y="53" text-anchor="start" font-size="28" font-weight="700" fill="#102949">Cómo se reconcilia una aplicación</text>
+<text x="930" y="50" text-anchor="end" font-size="16" font-weight="700" fill="#BC420D">CAPA   /   01</text>
+<rect x="30" y="95" width="206" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="133.0" y="129" text-anchor="middle" font-size="20" font-weight="700" fill="#14609A">Git</text>
+<text x="133.0" y="156" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Helm, Kustomize, YAML</text>
+<rect x="300" y="95" width="250" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="425.0" y="129" text-anchor="middle" font-size="21" font-weight="700" fill="#14609A">argocd-repo-server</text>
+<text x="425.0" y="156" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Genera manifiestos</text>
+<rect x="614" y="95" width="316" height="84" rx="12" fill="#FFE4D0" stroke="#BC420D"/>
+<text x="772.0" y="129" text-anchor="middle" font-size="19" font-weight="700" fill="#BC420D">argocd-application-controller</text>
+<text x="772.0" y="156" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Compara y sincroniza</text>
+<path d="M236 137h60" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<path d="M550 137h60" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<rect x="30" y="264" width="206" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="133.0" y="298" text-anchor="middle" font-size="21" font-weight="700" fill="#14609A">Usuario</text>
+<text x="133.0" y="325" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">CLI o interfaz web</text>
+<rect x="300" y="264" width="250" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="425.0" y="298" text-anchor="middle" font-size="21" font-weight="700" fill="#14609A">argocd-server</text>
+<text x="425.0" y="325" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">API, SSO y RBAC</text>
+<rect x="614" y="264" width="316" height="84" rx="12" fill="#DBF3E9" stroke="#096858"/>
+<text x="772.0" y="298" text-anchor="middle" font-size="21" font-weight="700" fill="#096858">API de Kubernetes</text>
+<text x="772.0" y="325" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Application, AppProject y cargas</text>
+<path d="M236 306h60" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<path d="M550 306h60" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M772 183v77" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="753" y="217" text-anchor="end" font-size="17" font-weight="700" fill="#14609A">Observa el estado real</text>
+<text x="753" y="239" text-anchor="end" font-size="17" font-weight="700" fill="#14609A">y aplica cambios</text>
+<rect x="30" y="375" width="520" height="84" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="290.0" y="409" text-anchor="middle" font-size="21" font-weight="700" fill="#14609A">Controlador de ApplicationSet</text>
+<text x="290.0" y="436" text-anchor="middle" font-size="17" font-weight="400" fill="#102949">Generadores List, Git o Cluster</text>
+<path d="M550 417H772V352" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<text x="743" y="403" text-anchor="end" font-size="17" font-weight="700" fill="#14609A">Crea Applications</text>
+</svg>

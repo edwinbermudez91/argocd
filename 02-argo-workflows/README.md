@@ -17,22 +17,28 @@
 
 ### Tipos de Templates en Argo Workflows
 
+![El Workflow puede usar steps, dag, container, script, resource o suspend. En el DAG, lint y test se ejecutan en paralelo antes de build y notify.](../recursos/diagramas/workflows.svg)
+
+<details>
+<summary>Ver diagrama en Mermaid</summary>
+
 ```mermaid
 flowchart TD
-    WF["📄 Workflow (entrypoint)"] --> TIPO{"Tipo de Template"}
-    TIPO -->|Orquestación secuencial/paralela| STEPS["🪜 steps<br/>(- - secuencial / - paralelo)"]
-    TIPO -->|Grafo acíclico dirigido| DAG["🕸️ dag<br/>(tasks + dependencies)"]
-    TIPO -->|Ejecución de contenedor| CONT["🐳 container / script"]
-    TIPO -->|Operación en K8s| RES["☸️ resource<br/>(get, create, apply, patch)"]
-    TIPO -->|Aprobación manual / pausa| SUSP["⏸️ suspend"]
-
-    style WF fill:#0F172A,stroke:#326CE5,color:#F8FAFC
-    style STEPS fill:#0F172A,stroke:#38BDF8,color:#F8FAFC
-    style DAG fill:#0F172A,stroke:#10B981,color:#F8FAFC
-    style CONT fill:#0F172A,stroke:#EF7B4D,color:#F8FAFC
-    style RES fill:#0F172A,stroke:#A855F7,color:#F8FAFC
-    style SUSP fill:#0F172A,stroke:#F59E0B,color:#F8FAFC
+    W["Workflow · spec.entrypoint"] --> S["steps · grupos secuenciales o paralelos"]
+    W --> D["dag · dependencias"]:::foco
+    W --> C["container / script"]
+    W --> R["resource · operación en Kubernetes"]
+    W --> P["suspend · pausa"]
+    D --> L["lint"]
+    D --> T["test"]
+    L --> B["build"]
+    T --> B
+    B --> N["notify"]
+    classDef default fill:#E4F0FA,stroke:#14609A,color:#102949
+    classDef foco fill:#FFE4D0,stroke:#BC420D,color:#762704
 ```
+
+</details>
 
 ### Puntos Clave de Examen
 - **`steps` vs `dag`:**

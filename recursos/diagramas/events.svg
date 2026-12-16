@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 462" width="960" height="462" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title"><title id="title">De una petición HTTP a un Workflow</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#14609A"/></marker></defs>
+<rect x="0" y="0" width="960" height="462" rx="12" fill="#FFF8EB" stroke="none"/>
+<rect x="30" y="28" width="6" height="31" rx="2" fill="#F46018" stroke="none"/>
+<text x="52" y="53" text-anchor="start" font-size="28" font-weight="700" fill="#102949">De una petición HTTP a un Workflow</text>
+<text x="930" y="50" text-anchor="end" font-size="16" font-weight="700" fill="#BC420D">CAPA   /   04</text>
+<rect x="30" y="90" width="220" height="50" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="140.0" y="122.0" text-anchor="middle" font-size="19" font-weight="700" fill="#14609A">POST /pedido</text>
+<path d="M140 140v21" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<text x="278" y="122" text-anchor="start" font-size="18" font-weight="700" fill="#102949">Puerto 12000</text>
+<text x="497" y="122" text-anchor="start" font-size="18" font-weight="400" fill="#102949">El cliente envía un pedido al webhook.</text>
+<rect x="30" y="164" width="220" height="50" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="140.0" y="196.0" text-anchor="middle" font-size="19" font-weight="700" fill="#14609A">EventSource</text>
+<path d="M140 214v21" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<text x="278" y="196" text-anchor="start" font-size="18" font-weight="700" fill="#102949">webhook-kubecafe</text>
+<text x="497" y="196" text-anchor="start" font-size="18" font-weight="400" fill="#102949">Publica el evento pedido en el bus.</text>
+<rect x="30" y="238" width="220" height="50" rx="12" fill="#E4F0FA" stroke="#14609A"/>
+<text x="140.0" y="270.0" text-anchor="middle" font-size="19" font-weight="700" fill="#14609A">EventBus</text>
+<path d="M140 288v21" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<text x="278" y="270" text-anchor="start" font-size="18" font-weight="700" fill="#102949">default</text>
+<text x="497" y="270" text-anchor="start" font-size="18" font-weight="400" fill="#102949">NATS transporta el evento hasta el Sensor.</text>
+<rect x="30" y="312" width="220" height="50" rx="12" fill="#FFE4D0" stroke="#BC420D"/>
+<text x="140.0" y="344.0" text-anchor="middle" font-size="19" font-weight="700" fill="#BC420D">Sensor</text>
+<path d="M140 362v21" stroke="#14609A" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+<text x="278" y="344" text-anchor="start" font-size="18" font-weight="700" fill="#102949">dep-pedido</text>
+<text x="497" y="344" text-anchor="start" font-size="18" font-weight="400" fill="#102949">Verifica la dependencia y activa el trigger.</text>
+<rect x="30" y="386" width="220" height="50" rx="12" fill="#DBF3E9" stroke="#096858"/>
+<text x="140.0" y="418.0" text-anchor="middle" font-size="19" font-weight="700" fill="#096858">Trigger</text>
+<text x="278" y="418" text-anchor="start" font-size="18" font-weight="700" fill="#102949">k8s · create</text>
+<text x="497" y="418" text-anchor="start" font-size="18" font-weight="400" fill="#102949">Crea un Workflow en el namespace argo.</text>
+</svg>
