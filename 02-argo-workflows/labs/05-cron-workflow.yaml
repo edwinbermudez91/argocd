@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: kubecafe-reporte-programado
+  namespace: argo
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 1
+  workflowSpec:
+    entrypoint: reporte
+    templates:
+      - name: reporte
+        container:
+          image: busybox:1.36
+          command: ["sh", "-c"]
+          args: ["date && echo 'Reporte periódico de KubeCafé ejecutado correctamente'"]

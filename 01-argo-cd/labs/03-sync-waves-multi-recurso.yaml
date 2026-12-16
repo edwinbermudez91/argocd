@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kubecafe-wave-config
+  namespace: aula
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+data:
+  MENSAJE: "Configuración cargada en Wave -1 antes del Deployment"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubecafe-wave-app
+  namespace: aula
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubecafe-wave-app
+  template:
+    metadata:
+      labels:
+        app: kubecafe-wave-app
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: kubecafe-wave-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubecafe-wave-svc
+  namespace: aula
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  selector:
+    app: kubecafe-wave-app
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: post-sync-smoke-test
+  namespace: aula
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: smoke
+          image: busybox:1.36
+          command: ["sh", "-c", "echo 'PostSync OK: verificando servicio kubecafe-wave-svc' && wget -qO- http://kubecafe-wave-svc.aula.svc.cluster.local | head -n 5"]

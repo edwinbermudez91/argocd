@@ -57,42 +57,105 @@ flowchart TD
 ## 2. Laboratorios Prácticos
 
 > [!NOTE]
-> Asegúrate de haber instalado Argo Workflows en el namespace `argo` siguiendo el [Módulo 00](../00-entorno-kind/README.md#1-argo-workflows-argo-namespace).
+> Asegúrate de haber instalado Argo Workflows en el namespace `argo` siguiendo el [Módulo 00](../00-entorno-kind/README.md#1-argo-workflows-argo-namespace) y de tener `export KUBECONFIG="$PWD/.kubeconfig"` desde la raíz del repo.
+
+---
 
 ### 🧪 Lab 2.1 · Steps Secuenciales y Paralelos
-Archivo: [`labs/01-hello-steps.yaml`](./labs/01-hello-steps.yaml)
-- Paso 1 (`preparar-grano`) corre primero.
-- Pasos 2a (`pruebas-unitarias`) y 2b (`escaneo-seguridad`) corren **en paralelo**.
-- Paso 3 (`empaquetar`) espera a que ambos terminen.
 
-```bash
-kubectl create -f 02-argo-workflows/labs/01-hello-steps.yaml
-kubectl -n argo get workflows -w
-```
+**Objetivo:** Verificar cómo `- -` crea un paso secuencial y `-` dentro del mismo bloque ejecuta Pods en paralelo.  
+Archivo: [`labs/01-hello-steps.yaml`](./labs/01-hello-steps.yaml)
+
+1. **Paso 1 — Lanza el Workflow (usa `kubectl create` porque tiene `generateName`):**
+   ```bash
+   kubectl create -f 02-argo-workflows/labs/01-hello-steps.yaml
+   ```
+2. **Paso 2 — Observa el avance hasta `Succeeded`:**
+   ```bash
+   kubectl -n argo get workflows -w
+   ```
+   *(Pulsa `Ctrl+C` cuando veas `STATUS: Succeeded`).*
+3. **Paso 3 — Inspecciona los 4 Pods creados y sus logs:**
+   ```bash
+   kubectl -n argo get pods -l workflows.argoproj.io/workflow --sort-by=.metadata.creationTimestamp
+   ```
+   **Salida esperada:** `pruebas-unitarias` y `escaneo-seguridad` tienen timestamps de inicio simultáneos, después de `preparar-grano` y antes de `empaquetar`.
+
+---
 
 ### 🧪 Lab 2.2 · Pipeline CI con DAG y Dependencias
-Archivo: [`labs/02-dag-ci-pipeline.yaml`](./labs/02-dag-ci-pipeline.yaml)
-- `lint` y `test` corren en paralelo.
-- `build` tiene `dependencies: [lint, test]`: solo inicia si **ambos** terminan con éxito.
-- `notify` depende de `build`.
 
-```bash
-kubectl create -f 02-argo-workflows/labs/02-dag-ci-pipeline.yaml
-kubectl -n argo get pods -l workflows.argoproj.io/workflow
-```
+**Objetivo:** Construir un grafo acíclico dirigido donde `build` espera a que `lint` y `test` terminen correctamente.  
+Archivo: [`labs/02-dag-ci-pipeline.yaml`](./labs/02-dag-ci-pipeline.yaml)
+
+1. **Paso 1 — Ejecuta el Workflow DAG:**
+   ```bash
+   kubectl create -f 02-argo-workflows/labs/02-dag-ci-pipeline.yaml
+   ```
+2. **Paso 2 — Lista los Pods y verifica el orden de ejecución:**
+   ```bash
+   kubectl -n argo get workflows
+   kubectl -n argo get pods --sort-by=.metadata.creationTimestamp
+   ```
+   **Salida esperada:** `lint` y `test` corren primero en paralelo; luego `build`; al final `notify`.
+
+---
 
 ### 🧪 Lab 2.3 · `WorkflowTemplate` Reutilizable con Parámetros
+
+**Objetivo:** Definir una plantilla en el namespace `argo` y ejecutarla pasando parámetros dinámicos.  
 Archivo: [`labs/03-workflow-template-parametros.yaml`](./labs/03-workflow-template-parametros.yaml)
 
-```bash
-kubectl apply -f 02-argo-workflows/labs/03-workflow-template-parametros.yaml
-kubectl -n argo get workflowtemplates
-```
+1. **Paso 1 — Registra la plantilla en Kubernetes:**
+   ```bash
+   kubectl apply -f 02-argo-workflows/labs/03-workflow-template-parametros.yaml
+   kubectl -n argo get workflowtemplates
+   ```
+2. **Paso 2 — Invoca la plantilla (con CLI `argo` o desde un `Workflow` con `workflowTemplateRef`):**
+   ```bash
+   # Con CLI argo:
+   argo -n argo submit --from workflowtemplate/plantilla-saludo-capa -p estudiante="Edwin" --watch
+   ```
+   **Salida esperada:** el contenedor imprime `Hola Edwin, preparando certificación CAPA!`.
 
-Si tienes instalada la CLI `argo`:
-```bash
-argo -n argo submit --from workflowtemplate/plantilla-saludo-capa -p estudiante="Edwin" --watch
-```
+---
+
+### 🧪 Lab 2.4 · `outputs.parameters`, Ejecución Condicional (`when`) y `retryStrategy`
+
+**Objetivo:** Pasar un parámetro de salida de un paso a otro, tomar una decisión con `when` y configurar reintentos automáticos.  
+Archivo: [`labs/04-outputs-when-retry.yaml`](./labs/04-outputs-when-retry.yaml)
+
+1. **Paso 1 — Crea el Workflow y observa qué rama condicional se ejecuta:**
+   ```bash
+   kubectl create -f 02-argo-workflows/labs/04-outputs-when-retry.yaml
+   kubectl -n argo get workflows -w
+   ```
+2. **Paso 2 — Revisa los Pods creados:**
+   ```bash
+   kubectl -n argo get pods --sort-by=.metadata.creationTimestamp
+   ```
+   **Salida esperada:** solo se crea el Pod `publicar-produccion` (porque `estado == aprobado`), mientras que `descartar-lote` queda omitido (*Skipped*).
+
+---
+
+### 🧪 Lab 2.5 · `CronWorkflow` Programado
+
+**Objetivo:** Programar la ejecución recurrente de un Workflow evitando ejecuciones solapadas (`concurrencyPolicy: Forbid`).  
+Archivo: [`labs/05-cron-workflow.yaml`](./labs/05-cron-workflow.yaml)
+
+1. **Paso 1 — Aplica el `CronWorkflow`:**
+   ```bash
+   kubectl apply -f 02-argo-workflows/labs/05-cron-workflow.yaml
+   kubectl -n argo get cronworkflows
+   ```
+2. **Paso 2 — Verifica la programación cada 5 minutos (`*/5 * * * *`) o lánzalo manualmente si tienes `argo` CLI:**
+   ```bash
+   argo -n argo cron get kubecafe-reporte-programado
+   ```
+3. **Paso 3 — Limpieza del Lab 2.5 (para que no siga creando Workflows en segundo plano):**
+   ```bash
+   kubectl delete -f 02-argo-workflows/labs/05-cron-workflow.yaml
+   ```
 
 ---
 

@@ -1,0 +1,51 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: kubecafe-outputs-when-
+  namespace: argo
+spec:
+  entrypoint: flujo-calidad
+  templates:
+    - name: flujo-calidad
+      steps:
+        - - name: verificar-calidad
+            template: evaluar-lote
+        - - name: publicar-produccion
+            template: imprimir-estado
+            when: "{{steps.verificar-calidad.outputs.parameters.estado}} == aprobado"
+            arguments:
+              parameters:
+                - name: texto
+                  value: "Lote {{steps.verificar-calidad.outputs.parameters.estado}}: listo para producción"
+        - - name: descartar-lote
+            template: imprimir-estado
+            when: "{{steps.verificar-calidad.outputs.parameters.estado}} != aprobado"
+            arguments:
+              parameters:
+                - name: texto
+                  value: "Lote rechazado: no se publica"
+
+    - name: evaluar-lote
+      retryStrategy:
+        limit: 2
+        retryPolicy: OnFailure
+      script:
+        image: busybox:1.36
+        command: [sh]
+        source: |
+          echo "aprobado" > /tmp/estado.txt
+          echo "Evaluación completada"
+      outputs:
+        parameters:
+          - name: estado
+            valueFrom:
+              path: /tmp/estado.txt
+
+    - name: imprimir-estado
+      inputs:
+        parameters:
+          - name: texto
+      container:
+        image: busybox:1.36
+        command: ["sh", "-c"]
+        args: ["echo '{{inputs.parameters.texto}}'"]

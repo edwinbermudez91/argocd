@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: kubecafe-canary-analisis
+  namespace: aula
+spec:
+  replicas: 4
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels:
+      app: kubecafe-canary-analisis
+  template:
+    metadata:
+      labels:
+        app: kubecafe-canary-analisis
+    spec:
+      containers:
+        - name: web
+          image: argoproj/rollouts-demo:blue
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+  strategy:
+    canary:
+      steps:
+        - setWeight: 25
+        - pause: {duration: 20s}
+        - analysis:
+            templates:
+              - templateName: tasa-exito-http
+            args:
+              - name: service-name
+                value: kubecafe-active
+        - setWeight: 50
+        - pause: {duration: 20s}
+        - setWeight: 100

@@ -43,38 +43,100 @@ flowchart TD
 ## 2. Laboratorios Prácticos
 
 > [!NOTE]
-> Asegúrate de haber instalado Argo Events en el namespace `argo-events` siguiendo el [Módulo 00](../00-entorno-kind/README.md#3-argo-events-argo-events-namespace).
+> Asegúrate de haber instalado Argo Events en el namespace `argo-events` siguiendo el [Módulo 00](../00-entorno-kind/README.md#3-argo-events-argo-events-namespace) y Argo Workflows en `argo` (porque los Sensors dispararán Workflows), además de `export KUBECONFIG="$PWD/.kubeconfig"`.
 
-### 🧪 Lab 4.1 · Crear el `EventBus` (NATS)
+---
+
+### 🧪 Lab 4.1 · Crear el `EventBus` (NATS JetStream)
+
+**Objetivo:** Desplegar el bus de mensajería interno obligatorio sin el cual `EventSource` y `Sensor` no pueden comunicarse.  
 Archivo: [`labs/01-eventbus-nats.yaml`](./labs/01-eventbus-nats.yaml)
 
-```bash
-kubectl apply -f 04-argo-events/labs/01-eventbus-nats.yaml
-kubectl -n argo-events get eventbus,pods
-```
+1. **Paso 1 — Aplica el `EventBus` por defecto:**
+   ```bash
+   kubectl apply -f 04-argo-events/labs/01-eventbus-nats.yaml
+   ```
+2. **Paso 2 — Espera a que los 3 Pods de NATS estén `Running`:**
+   ```bash
+   kubectl -n argo-events get eventbus,pods
+   ```
+   **Salida esperada:** `eventbus/default` y pods `eventbus-default-stan-*` o `nats-*` en estado `Running`.
 
-### 🧪 Lab 4.2 · Crear un `EventSource` tipo Webhook
+---
+
+### 🧪 Lab 4.2 · Crear un `EventSource` tipo Webhook HTTP
+
+**Objetivo:** Exponer un endpoint HTTP (`POST /pedido` en el puerto `12000`) que convierta peticiones entrantes en CloudEvents.  
 Archivo: [`labs/02-eventsource-webhook.yaml`](./labs/02-eventsource-webhook.yaml)
 
-```bash
-kubectl apply -f 04-argo-events/labs/02-eventsource-webhook.yaml
-kubectl -n argo-events get eventsource,svc
-```
+1. **Paso 1 — Aplica el `EventSource`:**
+   ```bash
+   kubectl apply -f 04-argo-events/labs/02-eventsource-webhook.yaml
+   ```
+2. **Paso 2 — Verifica que se creó el Pod y el Service del `EventSource`:**
+   ```bash
+   kubectl -n argo-events get eventsource,svc,pods
+   ```
+   **Salida esperada:** aparece el Service `webhook-kubecafe-eventsource-svc` escuchando en el puerto `12000`.
 
-### 🧪 Lab 4.3 · Crear un `Sensor` que dispare un `Workflow`
+---
+
+### 🧪 Lab 4.3 · Crear un `Sensor` que Dispare un `Workflow`
+
+**Objetivo:** Conectar el evento `pedido` del `EventSource` con un `Trigger` que cree un Argo Workflow automáticamente.  
 Archivo: [`labs/03-sensor-trigger-workflow.yaml`](./labs/03-sensor-trigger-workflow.yaml)
 
-```bash
-kubectl apply -f 04-argo-events/labs/03-sensor-trigger-workflow.yaml
-kubectl -n argo-events get sensor
-```
+1. **Paso 1 — Aplica el `Sensor`:**
+   ```bash
+   kubectl apply -f 04-argo-events/labs/03-sensor-trigger-workflow.yaml
+   kubectl -n argo-events get sensor,pods
+   ```
+2. **Paso 2 — Abre un túnel al `EventSource` y envía un evento HTTP `POST`:**
+   ```bash
+   kubectl -n argo-events port-forward svc/webhook-kubecafe-eventsource-svc 12000:12000 &
+   PF_PID=$!
+   sleep 2
+   curl -i -d '{"pedido":"espresso"}' -H "Content-Type: application/json" -X POST http://localhost:12000/pedido
+   ```
+   **Salida esperada:** respuesta HTTP `200 OK` (`success`).
+3. **Paso 3 — Verifica que se creó el Workflow en el namespace `argo`:**
+   ```bash
+   kubectl -n argo get workflows
+   kill "$PF_PID"
+   ```
+   **Salida esperada:** aparece un Workflow `evento-kubecafe-xxxxx` en estado `Succeeded`.
 
-Prueba enviando un evento HTTP al `EventSource`:
-```bash
-kubectl -n argo-events port-forward svc/webhook-kubecafe-eventsource-svc 12000:12000 &
-curl -d '{"pedido":"espresso"}' -H "Content-Type: application/json" -X POST http://localhost:12000/pedido
-kubectl -n argo get workflows
-```
+---
+
+### 🧪 Lab 4.4 · `Sensor` con Filtro de Datos (`filters.data`) y Parametrización del Payload
+
+**Objetivo:** Filtrar eventos para que **solo** se dispare el Workflow cuando `entorno == "produccion"`, e inyectar el campo `version` del JSON dentro del parámetro del Workflow.  
+Archivo: [`labs/04-sensor-con-filtro-y-parametros.yaml`](./labs/04-sensor-con-filtro-y-parametros.yaml)
+
+1. **Paso 1 — Aplica el nuevo `Sensor` con filtro y abre el túnel:**
+   ```bash
+   kubectl apply -f 04-argo-events/labs/04-sensor-con-filtro-y-parametros.yaml
+   kubectl -n argo-events port-forward svc/webhook-kubecafe-eventsource-svc 12000:12000 &
+   PF_PID=$!
+   sleep 2
+   ```
+2. **Paso 2 — Envía un evento con `entorno: "dev"` (debe ser IGNORADO por `sensor-filtro-produccion`):**
+   ```bash
+   curl -d '{"entorno":"dev","version":"v1.0.0"}' -H "Content-Type: application/json" -X POST http://localhost:12000/pedido
+   kubectl -n argo get workflows | grep deploy-prod || echo "Correcto: no disparó para dev"
+   ```
+3. **Paso 3 — Envía un evento con `entorno: "produccion"` (debe DISPARAR el Workflow con `v2.4.1`):**
+   ```bash
+   curl -d '{"entorno":"produccion","version":"v2.4.1"}' -H "Content-Type: application/json" -X POST http://localhost:12000/pedido
+   sleep 3
+   kubectl -n argo get workflows | grep deploy-prod
+   ```
+   **Salida esperada:** aparece `deploy-prod-xxxxx` cuyo Pod imprime `Desplegando versión v2.4.1 en producción!`.
+4. **Paso 4 — Limpieza del Lab 4.4:**
+   ```bash
+   kill "$PF_PID"
+   kubectl delete -f 04-argo-events/labs/04-sensor-con-filtro-y-parametros.yaml
+   ```
 
 ---
 

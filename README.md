@@ -12,6 +12,16 @@
   <a href="./LICENSE"><img src="./recursos/insignias/botones/badge-mit.svg" height="26" alt="Licencia MIT" /></a>
 </p>
 
+<!-- Fila 2: Redes Sociales y Portafolio de Edwin Bermúdez -->
+<p align="center">
+  <a href="https://edwinbermudez91.github.io/"><img src="./recursos/insignias/botones/soc-web.svg" height="26" alt="Portafolio Web" /></a>
+  <a href="https://www.linkedin.com/in/edwin-bermudez-cuervo"><img src="./recursos/insignias/botones/soc-linkedin.svg" height="26" alt="LinkedIn" /></a>
+  <a href="https://www.youtube.com/@edwinbermudez91"><img src="./recursos/insignias/botones/soc-youtube.svg" height="26" alt="YouTube @edwinbermudez91" /></a>
+  <a href="https://www.instagram.com/ing.edwinbermudez/"><img src="./recursos/insignias/botones/soc-instagram.svg" height="26" alt="Instagram @ing.edwinbermudez" /></a>
+  <a href="https://www.credly.com/users/edwin-harley-bermudez-cuervo/"><img src="./recursos/insignias/botones/soc-credly.svg" height="26" alt="Credly" /></a>
+  <a href="https://github.com/edwinbermudez91"><img src="./recursos/insignias/botones/soc-github.svg" height="26" alt="GitHub @edwinbermudez91" /></a>
+</p>
+
 <p align="center">
   <b>Guía completa de estudio y laboratorios prácticos en español para la certificación <a href="https://www.cncf.io/training/certification/capa/">CNCF CAPA (Certified Argo Project Associate)</a>.</b><br>
   Aprende desde la teoría hasta la práctica en un clúster local con <b>Kind</b>, cubriendo los 4 proyectos oficiales del ecosistema Argo.<br>
@@ -141,10 +151,11 @@ Prepara tu clúster local `kind-argocd-lab` con `preparar.sh` (verificado por SH
 <br>
 
 * **Teoría:** Principios OpenGitOps, arquitectura (`argocd-server`, `repo-server`, `application-controller`), `Synced` vs `Healthy`, `selfHeal`, `prune`, `AppProject`, `ApplicationSet`, *Sync Waves* y *Resource Hooks*.
-* **Laboratorios:**
+* **Laboratorios (paso a paso):**
   1. Despliegue declarativo con [`proyecto.yaml`](./proyecto.yaml), [`aplicacion.yaml`](./aplicacion.yaml) y [`sincronizar.sh`](./sincronizar.sh).
   2. Drift Detection (`OutOfSync`), `selfHeal` y diagnóstico de `ComparisonError` / `InvalidSpecError`.
-  3. [`01-applicationset-list.yaml`](./01-argo-cd/labs/01-applicationset-list.yaml) y [`02-presync-hook-job.yaml`](./01-argo-cd/labs/02-presync-hook-job.yaml).
+  3. [`01-applicationset-list.yaml`](./01-argo-cd/labs/01-applicationset-list.yaml) — `ApplicationSet` multi-entorno (`dev` + `staging`).
+  4. [`02-presync-hook-job.yaml`](./01-argo-cd/labs/02-presync-hook-job.yaml) & [`03-sync-waves-multi-recurso.yaml`](./01-argo-cd/labs/03-sync-waves-multi-recurso.yaml) — *Sync Waves* (`-1`, `0`, `1`) y *Hooks* (`PreSync` / `PostSync`).
 * 🚀 [**Entrar al Módulo 01**](./01-argo-cd/README.md)
 
 </details>
@@ -154,10 +165,12 @@ Prepara tu clúster local `kind-argocd-lab` con `preparar.sh` (verificado por SH
 <br>
 
 * **Teoría:** `Workflow`, `WorkflowTemplate`, `ClusterWorkflowTemplate`, `CronWorkflow`, templates `steps`, `dag`, `container`, `script`, `resource`, `suspend`, paso de `parameters` y `artifacts`, `retryStrategy` y `podGC`.
-* **Laboratorios:**
+* **Laboratorios (paso a paso):**
   1. [`01-hello-steps.yaml`](./02-argo-workflows/labs/01-hello-steps.yaml) — Pasos secuenciales y paralelos.
   2. [`02-dag-ci-pipeline.yaml`](./02-argo-workflows/labs/02-dag-ci-pipeline.yaml) — Pipeline CI en grafo DAG (`lint` + `test` → `build` → `notify`).
   3. [`03-workflow-template-parametros.yaml`](./02-argo-workflows/labs/03-workflow-template-parametros.yaml) — `WorkflowTemplate` parametrizado.
+  4. [`04-outputs-when-retry.yaml`](./02-argo-workflows/labs/04-outputs-when-retry.yaml) — `outputs.parameters`, condicional `when` y `retryStrategy`.
+  5. [`05-cron-workflow.yaml`](./02-argo-workflows/labs/05-cron-workflow.yaml) — `CronWorkflow` programado.
 * 🚀 [**Entrar al Módulo 02**](./02-argo-workflows/README.md)
 
 </details>
@@ -167,10 +180,11 @@ Prepara tu clúster local `kind-argocd-lab` con `preparar.sh` (verificado por SH
 <br>
 
 * **Teoría:** `Rollout` vs `Deployment`, estrategia **Canary** (`setWeight`, `pause`), **Blue-Green** (`activeService`, `previewService`, `autoPromotionEnabled`), `AnalysisTemplate` / `AnalysisRun` e integración con Traffic Routers.
-* **Laboratorios:**
+* **Laboratorios (paso a paso):**
   1. [`01-rollout-canary.yaml`](./03-argo-rollouts/labs/01-rollout-canary.yaml) — Canary 25% → pausa → 50% → promoción.
   2. [`02-rollout-bluegreen.yaml`](./03-argo-rollouts/labs/02-rollout-bluegreen.yaml) — Blue-Green con `activeService` y `previewService`.
   3. [`03-analysis-template.yaml`](./03-argo-rollouts/labs/03-analysis-template.yaml) — `AnalysisTemplate` HTTP.
+  4. [`04-rollout-canary-con-analisis.yaml`](./03-argo-rollouts/labs/04-rollout-canary-con-analisis.yaml) — Canary con `AnalysisRun` automático.
 * 🚀 [**Entrar al Módulo 03**](./03-argo-rollouts/README.md)
 
 </details>
@@ -180,10 +194,11 @@ Prepara tu clúster local `kind-argocd-lab` con `preparar.sh` (verificado por SH
 <br>
 
 * **Teoría:** Arquitectura **`EventSource` → `EventBus` (NATS) → `Sensor` → `Trigger`**, CloudEvents, dependencias múltiples, filtros y parametrización hacia Workflows.
-* **Laboratorios:**
+* **Laboratorios (paso a paso):**
   1. [`01-eventbus-nats.yaml`](./04-argo-events/labs/01-eventbus-nats.yaml) — EventBus NATS nativo.
   2. [`02-eventsource-webhook.yaml`](./04-argo-events/labs/02-eventsource-webhook.yaml) — Webhook HTTP en puerto `12000`.
   3. [`03-sensor-trigger-workflow.yaml`](./04-argo-events/labs/03-sensor-trigger-workflow.yaml) — Sensor que dispara un `Workflow`.
+  4. [`04-sensor-con-filtro-y-parametros.yaml`](./04-argo-events/labs/04-sensor-con-filtro-y-parametros.yaml) — Sensor con `filters.data` e inyección de parámetros.
 * 🚀 [**Entrar al Módulo 04**](./04-argo-events/README.md)
 
 </details>

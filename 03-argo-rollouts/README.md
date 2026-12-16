@@ -59,35 +59,106 @@ flowchart TD
 ## 2. Laboratorios Prácticos
 
 > [!NOTE]
-> Asegúrate de haber instalado Argo Rollouts en el namespace `argo-rollouts` siguiendo el [Módulo 00](../00-entorno-kind/README.md#2-argo-rollouts-argo-rollouts-namespace).
+> Asegúrate de haber instalado Argo Rollouts en el namespace `argo-rollouts` siguiendo el [Módulo 00](../00-entorno-kind/README.md#2-argo-rollouts-argo-rollouts-namespace) y de tener `export KUBECONFIG="$PWD/.kubeconfig"` desde la raíz del repo.
 
-### 🧪 Lab 3.1 · Despliegue Canary con Pausas
+---
+
+### 🧪 Lab 3.1 · Despliegue Canary con Pausas, Promoción y Rollback (`promote` / `abort`)
+
+**Objetivo:** Desplegar una versión inicial `blue`, disparar un cambio a `green` y observar cómo Argo Rollouts detiene el avance al 25% y al 50% hasta recibir confirmación.  
 Archivo: [`labs/01-rollout-canary.yaml`](./labs/01-rollout-canary.yaml)
 
-```bash
-kubectl create namespace aula --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f 03-argo-rollouts/labs/01-rollout-canary.yaml
+1. **Paso 1 — Crea el namespace `aula` (si no existe) y despliega el Rollout inicial (`blue`, 4 réplicas):**
+   ```bash
+   kubectl create namespace aula --dry-run=client -o yaml | kubectl apply -f -
+   kubectl apply -f 03-argo-rollouts/labs/01-rollout-canary.yaml
+   kubectl -n aula get rollout kubecafe-canary
+   ```
+   **Salida esperada:** `DESIRED: 4`, `CURRENT: 4`, `READY: 4`, `STATUS: Healthy`.
+2. **Paso 2 — Lanza la nueva versión (`green`) para iniciar el flujo Canary:**
+   ```bash
+   kubectl -n aula patch rollout kubecafe-canary --type merge -p '{"spec":{"template":{"spec":{"containers":[{"name":"web","image":"argoproj/rollouts-demo:green"}]}}}}'
+   ```
+3. **Paso 3 — Observa los ReplicaSets (3 Pods `blue` y 1 Pod `green` al 25%, luego 2 y 2 al 50%):**
+   ```bash
+   kubectl -n aula get rs -l app=kubecafe-canary
+   kubectl -n aula get rollout kubecafe-canary -w
+   ```
+   **Salida esperada:** tras 30s en 25%, pasa a 50% y queda en `STATUS: Paused` esperando promoción manual.
+4. **Paso 4 — Promueve (o aborta) el despliegue:**
+   ```bash
+   # Opción A: si tienes el plugin kubectl argo rollouts:
+   kubectl argo rollouts -n aula promote kubecafe-canary
 
-# Disparar una nueva versión para observar los pasos Canary (25% -> pausa 30s -> 50% -> pausa manual)
-kubectl -n aula patch rollout kubecafe-canary --type merge -p '{"spec":{"template":{"spec":{"containers":[{"name":"web","image":"argoproj/rollouts-demo:green"}]}}}}'
-kubectl -n aula get rollout kubecafe-canary -w
-```
+   # Opción B: sin plugin, limpia pauseConditions con kubectl patch:
+   kubectl -n aula patch rollout kubecafe-canary --type merge -p '{"status":{"pauseConditions":null}}'
+   ```
+5. **Paso 5 — Limpieza del Lab 3.1:**
+   ```bash
+   kubectl delete -f 03-argo-rollouts/labs/01-rollout-canary.yaml
+   ```
+
+---
 
 ### 🧪 Lab 3.2 · Despliegue Blue-Green (`activeService` y `previewService`)
+
+**Objetivo:** Mantener el tráfico de producción en `kubecafe-active` mientras pruebas la nueva versión en `kubecafe-preview` antes de conmutar.  
 Archivo: [`labs/02-rollout-bluegreen.yaml`](./labs/02-rollout-bluegreen.yaml)
 
-```bash
-kubectl apply -f 03-argo-rollouts/labs/02-rollout-bluegreen.yaml
-kubectl -n aula get rollout,svc
-```
+1. **Paso 1 — Despliega los dos Services y el Rollout Blue-Green:**
+   ```bash
+   kubectl apply -f 03-argo-rollouts/labs/02-rollout-bluegreen.yaml
+   kubectl -n aula get rollout,svc
+   ```
+2. **Paso 2 — Actualiza la imagen a `green`:**
+   ```bash
+   kubectl -n aula patch rollout kubecafe-bg --type merge -p '{"spec":{"template":{"spec":{"containers":[{"name":"web","image":"argoproj/rollouts-demo:green"}]}}}}'
+   kubectl -n aula get rollout kubecafe-bg
+   ```
+   **Salida esperada:** el Rollout queda en `Paused` porque `autoPromotionEnabled: false`. `kubecafe-preview` apunta a `green`, mientras `kubecafe-active` sigue sirviendo `blue`.
+3. **Paso 3 — Comprueba a qué ReplicaSet apunta cada Service (`preview` vs `active`):**
+   ```bash
+   kubectl -n aula get svc kubecafe-active kubecafe-preview -o jsonpath='{range .items[*]}{.metadata.name}{" -> "}{.spec.selector.rollouts-pod-template-hash}{"\n"}{end}'
+   ```
+   **Salida esperada:** hashes de ReplicaSet distintos hasta que ejecutes `promote`.
+
+---
 
 ### 🧪 Lab 3.3 · `AnalysisTemplate` para Verificación Automática
+
+**Objetivo:** Crear la plantilla de análisis HTTP reutilizable que evaluará si una versión nueva responde `200`.  
 Archivo: [`labs/03-analysis-template.yaml`](./labs/03-analysis-template.yaml)
 
-```bash
-kubectl apply -f 03-argo-rollouts/labs/03-analysis-template.yaml
-kubectl -n aula get analysistemplate
-```
+1. **Paso 1 — Registra el `AnalysisTemplate` en el namespace `aula`:**
+   ```bash
+   kubectl apply -f 03-argo-rollouts/labs/03-analysis-template.yaml
+   kubectl -n aula get analysistemplate
+   ```
+   **Salida esperada:** `tasa-exito-http` listado en `aula`.
+
+---
+
+### 🧪 Lab 3.4 · Canary con `AnalysisTemplate` Integrado (`AnalysisRun`)
+
+**Objetivo:** Conectar el `Rollout` Canary del Lab 3.1 con el `AnalysisTemplate` del Lab 3.3 para validar métricas automáticamente antes de pasar del 25% al 50%.  
+Archivo: [`labs/04-rollout-canary-con-analisis.yaml`](./labs/04-rollout-canary-con-analisis.yaml)
+
+1. **Paso 1 — Asegúrate de tener `kubecafe-active` (Lab 3.2) y `tasa-exito-http` (Lab 3.3) aplicados, y despliega el Rollout:**
+   ```bash
+   kubectl apply -f 03-argo-rollouts/labs/04-rollout-canary-con-analisis.yaml
+   ```
+2. **Paso 2 — Lanza una actualización de imagen y observa cómo se crea el `AnalysisRun`:**
+   ```bash
+   kubectl -n aula patch rollout kubecafe-canary-analisis --type merge -p '{"spec":{"template":{"spec":{"containers":[{"name":"web","image":"argoproj/rollouts-demo:green"}]}}}}'
+   kubectl -n aula get analysisrun -w
+   ```
+   **Salida esperada:** Argo Rollouts crea un `AnalysisRun` tras la pausa de 20s. Si falla el `smoke-check` (porque el endpoint no devuelve JSON `{"status":"200"}`), el Rollout hace **rollback automático** (`Degraded`).
+3. **Paso 3 — Limpieza de los Labs 3.2, 3.3 y 3.4:**
+   ```bash
+   kubectl delete -f 03-argo-rollouts/labs/04-rollout-canary-con-analisis.yaml
+   kubectl delete -f 03-argo-rollouts/labs/03-analysis-template.yaml
+   kubectl delete -f 03-argo-rollouts/labs/02-rollout-bluegreen.yaml
+   ```
 
 ---
 

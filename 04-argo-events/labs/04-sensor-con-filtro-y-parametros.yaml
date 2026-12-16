@@ -1,0 +1,48 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: sensor-filtro-produccion
+  namespace: argo-events
+spec:
+  dependencies:
+    - name: dep-pedido
+      eventSourceName: webhook-kubecafe
+      eventName: pedido
+      filters:
+        data:
+          - path: body.entorno
+            type: string
+            value:
+              - produccion
+  triggers:
+    - template:
+        name: lanzar-workflow-parametrizado
+        k8s:
+          operation: create
+          source:
+            resource:
+              apiVersion: argoproj.io/v1alpha1
+              kind: Workflow
+              metadata:
+                generateName: deploy-prod-
+                namespace: argo
+              spec:
+                entrypoint: desplegar
+                arguments:
+                  parameters:
+                    - name: version
+                      value: "v0.0.0"
+                templates:
+                  - name: desplegar
+                    inputs:
+                      parameters:
+                        - name: version
+                    container:
+                      image: busybox:1.36
+                      command: ["sh", "-c"]
+                      args: ["echo 'Desplegando versión {{inputs.parameters.version}} en producción!'"]
+          parameters:
+            - src:
+                dependencyName: dep-pedido
+                dataKey: body.version
+              dest: spec.arguments.parameters.0.value

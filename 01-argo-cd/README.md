@@ -63,65 +63,138 @@ flowchart TD
 ## 2. Laboratorios Prácticos Paso a Paso
 
 > [!IMPORTANT]
-> Asegúrate de tener el clúster activo y el `KUBECONFIG` exportado:
+> Todos los comandos de este módulo se ejecutan desde la **raíz del repositorio** con el clúster activo:
 > ```bash
-> bash ../preparar.sh   # o desde la raíz: bash preparar.sh
+> bash preparar.sh
 > export KUBECONFIG="$PWD/.kubeconfig"
+> kubectl config current-context   # Salida esperada: kind-argocd-lab
 > ```
 
-### 🧪 Lab 1.1 · Despliegue Declarativo desde Git y Gobernanza con `AppProject`
-Revisa [`proyecto.yaml`](../proyecto.yaml) (restringe `sourceRepos`, `destinations` al namespace `aula` y `namespaceResourceWhitelist` a `Deployment` y `Service`) y [`aplicacion.yaml`](../aplicacion.yaml).
+---
 
-```bash
-# Desde la raíz del repositorio:
-bash sincronizar.sh
-kubectl -n aula get deploy,svc,pods
-kubectl -n argocd get application visitas -o jsonpath='{.status.sync.revision}'; echo
-```
+### 🧪 Lab 1.1 · Despliegue Declarativo desde Git y Gobernanza con `AppProject`
+
+**Objetivo:** Comprender cómo `AppProject` delimita qué puede desplegar una `Application` y verificar la primera sincronización desde Git.
+
+1. **Paso 1 — Inspecciona las restricciones de seguridad en [`proyecto.yaml`](../proyecto.yaml):**
+   - `sourceRepos`: solo permite `https://github.com/argoproj/argocd-example-apps.git`.
+   - `destinations`: solo permite el namespace `aula` en el clúster local (`https://kubernetes.default.svc`).
+   - `namespaceResourceWhitelist`: solo permite crear `Deployment` y `Service`.
+2. **Paso 2 — Crea el namespace `aula`, aplica el proyecto/aplicación y lanza la sincronización:**
+   ```bash
+   bash sincronizar.sh
+   ```
+   **Salida esperada:** la aplicación `visitas` aparece con `SYNC STATUS: Synced` y `HEALTH STATUS: Healthy`.
+3. **Paso 3 — Verifica los recursos creados en Kubernetes y el commit sincronizado:**
+   ```bash
+   kubectl -n aula get deploy,svc,pods
+   kubectl -n argocd get application visitas -o jsonpath='{.status.sync.revision}'; echo
+   ```
+   **Salida esperada:** 1 réplica `Running` de `guestbook-ui` y el SHA `8088f4c0d970abb09e250248cc97e35623447cb5`.
+
+---
 
 ### 🧪 Lab 1.2 · Drift Detection (`OutOfSync`), `selfHeal` y `prune`
-Simula un cambio manual fuera de Git (escala a 2 réplicas cuando Git pide 1):
 
-```bash
-kubectl -n aula scale deploy/guestbook-ui --replicas=2
-kubectl -n argocd wait application/visitas --for=jsonpath='{.status.sync.status}'=OutOfSync --timeout=90s
-kubectl -n argocd get application visitas
-```
+**Objetivo:** Observar la diferencia entre *Health* y *Sync* cuando alguien modifica el clúster manualmente sin pasar por Git.
 
-Activa `selfHeal: true` y comprueba cómo Argo CD revierte el cambio manual automáticamente:
+1. **Paso 1 — Escala manualmente el Deployment fuera de Git:**
+   ```bash
+   kubectl -n aula scale deploy/guestbook-ui --replicas=2
+   kubectl -n argocd wait application/visitas --for=jsonpath='{.status.sync.status}'=OutOfSync --timeout=90s
+   kubectl -n argocd get application visitas
+   ```
+   **Salida esperada:** `SYNC STATUS: OutOfSync` y `HEALTH STATUS: Healthy` (los 2 Pods están sanos, pero Git pide 1 réplica).
+2. **Paso 2 — Activa la autocorrección (`selfHeal: true`) sin borrado automático (`prune: false`):**
+   ```bash
+   kubectl -n argocd patch application visitas --type merge -p '{"spec":{"syncPolicy":{"automated":{"selfHeal":true,"prune":false}}}}'
+   kubectl -n aula wait deploy/guestbook-ui --for=jsonpath='{.spec.replicas}'=1 --timeout=90s
+   ```
+   **Salida esperada:** Argo CD detecta el *drift* y devuelve `guestbook-ui` a `1` réplica automáticamente.
+3. **Paso 3 — Repite la prueba con `selfHeal` activo y luego apaga `syncPolicy`:**
+   ```bash
+   kubectl -n aula scale deploy/guestbook-ui --replicas=3
+   kubectl -n aula wait deploy/guestbook-ui --for=jsonpath='{.spec.replicas}'=1 --timeout=90s
+   kubectl -n argocd patch application visitas --type merge -p '{"spec":{"syncPolicy":null}}'
+   ```
 
-```bash
-kubectl -n argocd patch application visitas --type merge -p '{"spec":{"syncPolicy":{"automated":{"selfHeal":true,"prune":false}}}}'
-kubectl -n aula wait deploy/guestbook-ui --for=jsonpath='{.spec.replicas}'=1 --timeout=90s
-kubectl -n argocd patch application visitas --type merge -p '{"spec":{"syncPolicy":null}}'
-```
+---
 
 ### 🧪 Lab 1.3 · Diagnóstico de Fallos (`ComparisonError` e `InvalidSpecError`)
 
-```bash
-# 1. Ruta inexistente en Git -> ComparisonError (repo-server)
-kubectl -n argocd patch application visitas --type merge -p '{"spec":{"source":{"path":"no-existe"}}}'
-kubectl -n argocd describe application visitas
+**Objetivo:** Identificar exactamente qué componente falla ante un error de Git vs. un error de gobernanza en `AppProject`.
 
-# 2. Restaurar y probar namespace prohibido por AppProject -> InvalidSpecError
-kubectl apply -f aplicacion.yaml
-kubectl -n argocd patch application visitas --type merge -p '{"spec":{"destination":{"namespace":"fuera-del-curso"}}}'
-kubectl -n argocd describe application visitas
+1. **Paso 1 — Simula una ruta inexistente en Git (`repo-server`):**
+   ```bash
+   kubectl -n argocd patch application visitas --type merge -p '{"spec":{"source":{"path":"no-existe"}}}'
+   sleep 5
+   kubectl -n argocd describe application visitas | grep -A 6 "Conditions:"
+   ```
+   **Salida esperada:** condición `ComparisonError` indicando que `no-existe` no existe en el repositorio. Observa que `kubectl -n aula get pods` sigue corriendo la versión anterior sana.
+2. **Paso 2 — Restaura la aplicación y prueba un namespace prohibido por `AppProject`:**
+   ```bash
+   kubectl apply -f aplicacion.yaml
+   kubectl -n argocd patch application visitas --type merge -p '{"spec":{"destination":{"namespace":"fuera-del-curso"}}}'
+   sleep 5
+   kubectl -n argocd describe application visitas | grep -A 6 "Conditions:"
+   ```
+   **Salida esperada:** condición `InvalidSpecError` porque `fuera-del-curso` no está permitido en `proyecto.yaml`.
+3. **Paso 3 — Restaura el estado original y valida:**
+   ```bash
+   kubectl apply -f aplicacion.yaml
+   bash verificar.sh
+   ```
 
-# 3. Restaurar estado sano
-kubectl apply -f aplicacion.yaml
-bash verificar.sh
-```
+---
 
-### 🧪 Lab 1.4 · `ApplicationSet` (List Generator) y `PreSync` Hook
-Explora los manifiestos de ejemplo incluidos en este módulo:
-- [`labs/01-applicationset-list.yaml`](./labs/01-applicationset-list.yaml): Genera `guestbook-dev` (`aula-dev`) y `guestbook-staging` (`aula-staging`) automáticamente desde una lista.
-- [`labs/02-presync-hook-job.yaml`](./labs/02-presync-hook-job.yaml): Job anotado con `argocd.argoproj.io/hook: PreSync` y `hook-delete-policy: HookSucceeded`.
+### 🧪 Lab 1.4 · `ApplicationSet` (List Generator) Multi-Entorno
 
-```bash
-kubectl apply -f 01-argo-cd/labs/01-applicationset-list.yaml
-kubectl -n argocd get applicationset,application
-```
+**Objetivo:** Generar automáticamente múltiples `Application` (`guestbook-dev` y `guestbook-staging`) desde una única plantilla.
+
+1. **Paso 1 — Revisa [`labs/01-applicationset-list.yaml`](./labs/01-applicationset-list.yaml) y aplícalo:**
+   ```bash
+   kubectl apply -f 01-argo-cd/labs/01-applicationset-list.yaml
+   ```
+2. **Paso 2 — Comprueba que el `ApplicationSet Controller` creó dos `Application`:**
+   ```bash
+   kubectl -n argocd get applicationset,application
+   ```
+   **Salida esperada:** aparecen `guestbook-dev` (destino `aula-dev`) y `guestbook-staging` (destino `aula-staging`).
+3. **Paso 3 — Limpieza del Lab 1.4:**
+   ```bash
+   kubectl delete -f 01-argo-cd/labs/01-applicationset-list.yaml
+   ```
+
+---
+
+### 🧪 Lab 1.5 · Sync Waves (`-1`, `0`, `1`) y Resource Hooks (`PreSync` / `PostSync`)
+
+**Objetivo:** Controlar el orden exacto de despliegue entre ConfigMap, Deployment, Service y Jobs de verificación.
+
+1. **Paso 1 — Inspecciona [`labs/02-presync-hook-job.yaml`](./labs/02-presync-hook-job.yaml) (`PreSync` Job) y [`labs/03-sync-waves-multi-recurso.yaml`](./labs/03-sync-waves-multi-recurso.yaml):**
+   - `ConfigMap` (`sync-wave: "-1"`) se aplica **primero**.
+   - `Deployment` (`sync-wave: "0"`) se aplica **después** y espera a estar `Healthy`.
+   - `Service` (`sync-wave: "1"`) se aplica **al final**.
+   - `Job` (`hook: PostSync`) se ejecuta solo cuando todo alcanzó `Healthy` y se autoelimina (`HookSucceeded`).
+2. **Paso 2 — Simula localmente el orden de despliegue en `aula` y observa el Job de verificación:**
+   ```bash
+   kubectl apply -f 01-argo-cd/labs/02-presync-hook-job.yaml
+   kubectl -n aula wait --for=condition=complete job/pre-sync-db-check --timeout=60s
+   kubectl -n aula logs job/pre-sync-db-check
+   ```
+   **Salida esperada:** `Verificando precondiciones antes del Sync en Argo CD...` seguido de `OK`.
+3. **Paso 3 — Aplica los recursos con Sync Waves y valida el orden:**
+   ```bash
+   kubectl apply -f 01-argo-cd/labs/03-sync-waves-multi-recurso.yaml
+   kubectl -n aula rollout status deploy/kubecafe-wave-app --timeout=90s
+   kubectl -n aula wait --for=condition=complete job/post-sync-smoke-test --timeout=60s
+   kubectl -n aula logs job/post-sync-smoke-test
+   ```
+4. **Paso 4 — Limpieza del Lab 1.5:**
+   ```bash
+   kubectl delete -f 01-argo-cd/labs/03-sync-waves-multi-recurso.yaml
+   kubectl delete -f 01-argo-cd/labs/02-presync-hook-job.yaml
+   ```
 
 ---
 
