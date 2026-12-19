@@ -226,3 +226,15 @@ rm -f .kubeconfig*
 
 > [!NOTE]
 > Este material es de acceso abierto bajo licencia [MIT](./LICENSE) y complementa el workshop [Fundamentos-Kubernetes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes).
+
+<details>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🚀 Ecosistema de Repositorios Relacionados</b></summary>
+<br>
+
+| Repositorio | Enfoque |
+| :--- | :--- |
+| [**☸️ `Fundamentos-Kubernetes`**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes) | Punto de partida (7 semanas desde cero hasta Helm y Proyecto Final). |
+| [**🛡️ `blindando-kubernetes`**](https://github.com/edwinbermudez91/blindando-kubernetes) | Laboratorios prácticos de seguridad y *hardening* para **CKS**. |
+| [**📊 `labs-observabilidad`**](https://github.com/edwinbermudez91/labs-observabilidad) | Laboratorios de observabilidad con Prometheus, Grafana, Cilium y Gateway API. |
+
+</details>

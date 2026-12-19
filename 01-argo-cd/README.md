@@ -1,5 +1,7 @@
 # 🔄 Módulo 01 · Argo CD: GitOps y Entrega Continua (34% CAPA)
 
+> ⬅️ [Anterior: Módulo 00: Entorno Kind](../00-entorno-kind/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 02: Argo Workflows](../02-argo-workflows/README.md) ➡️
+
 > 🎯 **Peso en el examen CNCF CAPA:** **34%** · Aprende los principios GitOps, la arquitectura interna de Argo CD, la diferencia entre *Sync* y *Health*, control de acceso con `AppProject`, `ApplicationSet`, *Sync Waves* y *Resource Hooks*, además de los laboratorios prácticos en Kind.
 
 ---
@@ -198,4 +200,4 @@ flowchart TD
 
 ---
 
-⬅️ [Módulo 00: Entorno Kind](../00-entorno-kind/README.md) · ➡️ [Módulo 02: Argo Workflows (36% CAPA)](../02-argo-workflows/README.md)
+⬅️ [Anterior: Módulo 00: Entorno Kind](../00-entorno-kind/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 02: Argo Workflows](../02-argo-workflows/README.md) ➡️

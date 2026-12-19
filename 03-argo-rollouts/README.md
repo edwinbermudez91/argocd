@@ -1,5 +1,7 @@
 # 🚀 Módulo 03 · Argo Rollouts: Despliegues Progresivos (18% CAPA)
 
+> ⬅️ [Anterior: Módulo 02: Argo Workflows](../02-argo-workflows/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 04: Argo Events](../04-argo-events/README.md) ➡️
+
 > 🎯 **Peso en el examen CNCF CAPA:** **18%** · Aprende por qué un `Deployment` estándar no ofrece control granular de tráfico ni promoción basada en métricas, y domina **Canary**, **Blue-Green**, **`AnalysisTemplate`** y **Traffic Management**.
 
 ---
@@ -162,4 +164,4 @@ Archivo: [`labs/04-rollout-canary-con-analisis.yaml`](./labs/04-rollout-canary-c
 
 ---
 
-⬅️ [Módulo 02: Argo Workflows (36% CAPA)](../02-argo-workflows/README.md) · ➡️ [Módulo 04: Argo Events (12% CAPA)](../04-argo-events/README.md)
+⬅️ [Anterior: Módulo 02: Argo Workflows](../02-argo-workflows/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 04: Argo Events](../04-argo-events/README.md) ➡️

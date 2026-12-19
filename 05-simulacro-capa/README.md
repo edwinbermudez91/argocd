@@ -1,5 +1,7 @@
 # 🎯 Módulo 05 · Simulacro de Examen CNCF CAPA (20 Preguntas)
 
+> ⬅️ [Anterior: Módulo 04: Argo Events](../04-argo-events/README.md) · 🏠 [Inicio](../README.md)
+
 > 📋 **Distribución fiel al temario oficial [CNCF CAPA](https://www.cncf.io/training/certification/capa/):**
 > **Argo Workflows (36%)** · **Argo CD (34%)** · **Argo Rollouts (18%)** · **Argo Events (12%)**
 
@@ -91,4 +93,4 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 ---
 
-⬅️ [Módulo 04: Argo Events (12% CAPA)](../04-argo-events/README.md) · 🏠 [Volver al Inicio](../README.md)
+⬅️ [Anterior: Módulo 04: Argo Events](../04-argo-events/README.md) · 🏠 [Inicio](../README.md)

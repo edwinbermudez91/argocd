@@ -1,5 +1,7 @@
 # 🧰 Módulo 00 · Entorno de Laboratorio en Kind
 
+> 🏠 [Inicio](../README.md) · [Siguiente: Módulo 01: Argo CD](../01-argo-cd/README.md) ➡️
+
 > 🎯 **Objetivo:** Dejar listo tu clúster **Kind** (`argocd-lab`) con **Argo CD** y aprender a instalar de forma opcional los otros tres proyectos del ecosistema Argo (**Workflows**, **Rollouts** y **Events**) para ejecutar todos los laboratorios de la certificación **CNCF CAPA**.
 
 ---
@@ -82,4 +84,4 @@ rm -f .kubeconfig*
 
 ---
 
-⬅️ [Volver al inicio](../README.md) · ➡️ [Ir al Módulo 01: Argo CD (34% CAPA)](../01-argo-cd/README.md)
+🏠 [Inicio](../README.md) · [Siguiente: Módulo 01: Argo CD](../01-argo-cd/README.md) ➡️

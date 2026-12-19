@@ -1,5 +1,7 @@
 # ⚡ Módulo 04 · Argo Events: Automatización Basada en Eventos (12% CAPA)
 
+> ⬅️ [Anterior: Módulo 03: Argo Rollouts](../03-argo-rollouts/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 05: Simulacro CAPA](../05-simulacro-capa/README.md) ➡️
+
 > 🎯 **Peso en el examen CNCF CAPA:** **12%** · Aprende la arquitectura desacoplada de **Argo Events**: **`EventSource` → `EventBus` → `Sensor` → `Trigger`**, cómo filtrar eventos y cómo disparar **Argo Workflows** o recursos de Kubernetes automáticamente.
 
 ---
@@ -140,4 +142,4 @@ Archivo: [`labs/04-sensor-con-filtro-y-parametros.yaml`](./labs/04-sensor-con-fi
 
 ---
 
-⬅️ [Módulo 03: Argo Rollouts (18% CAPA)](../03-argo-rollouts/README.md) · ➡️ [Simulacro Completo CAPA](../05-simulacro-capa/README.md)
+⬅️ [Anterior: Módulo 03: Argo Rollouts](../03-argo-rollouts/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 05: Simulacro CAPA](../05-simulacro-capa/README.md) ➡️

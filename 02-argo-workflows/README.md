@@ -1,5 +1,7 @@
 # ⚙️ Módulo 02 · Argo Workflows: Orquestación en Kubernetes (36% CAPA)
 
+> ⬅️ [Anterior: Módulo 01: Argo CD](../01-argo-cd/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 03: Argo Rollouts](../03-argo-rollouts/README.md) ➡️
+
 > 🎯 **Peso en el examen CNCF CAPA:** **36%** (el dominio de mayor peso). Aprende a diseñar pipelines nativos de Kubernetes donde **cada paso es un Pod**, usando `Steps`, `DAG`, parámetros, artefactos, `WorkflowTemplate` y `CronWorkflow`.
 
 ---
@@ -159,4 +161,4 @@ Archivo: [`labs/05-cron-workflow.yaml`](./labs/05-cron-workflow.yaml)
 
 ---
 
-⬅️ [Módulo 01: Argo CD (34% CAPA)](../01-argo-cd/README.md) · ➡️ [Módulo 03: Argo Rollouts (18% CAPA)](../03-argo-rollouts/README.md)
+⬅️ [Anterior: Módulo 01: Argo CD](../01-argo-cd/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 03: Argo Rollouts](../03-argo-rollouts/README.md) ➡️
