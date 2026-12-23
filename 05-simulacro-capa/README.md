@@ -93,4 +93,15 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 ---
 
+## ⚡ Cheatsheet Rápido de Examen CNCF CAPA
+
+| Dominio | Comandos clave | Documentación oficial |
+| :--- | :--- | :--- |
+| **Argo CD (34%)** | `argocd app list` · `argocd app sync <app>` · `argocd app diff <app>` · `argocd app history <app>` · `argocd app rollback <app> <rev>` | [Docs Argo CD](https://argo-cd.readthedocs.io/) |
+| **Argo Workflows (36%)** | `argo submit -n argo <wf.yaml> --watch` · `argo list -n argo` · `argo logs -n argo <wf>` · `argo retry -n argo <wf>` · `argo lint <wf.yaml>` | [Docs Argo Workflows](https://argo-workflows.readthedocs.io/) |
+| **Argo Rollouts (18%)** | `kubectl argo rollouts get rollout <name> --watch` · `kubectl argo rollouts promote <name>` · `kubectl argo rollouts abort <name>` · `kubectl argo rollouts undo <name>` | [Docs Argo Rollouts](https://argo-rollouts.readthedocs.io/) |
+| **Argo Events (12%)** | `kubectl get eventbus,eventsource,sensor -n argo-events` · `kubectl logs -l eventsource-name=<name> -n argo-events` · `kubectl logs -l sensor-name=<name> -n argo-events` | [Docs Argo Events](https://argoproj.github.io/argo-events/) |
+
+---
+
 ⬅️ [Anterior: Módulo 04: Argo Events](../04-argo-events/README.md) · 🏠 [Inicio](../README.md)

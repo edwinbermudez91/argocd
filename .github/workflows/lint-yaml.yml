@@ -15,21 +15,24 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: 📥 Clonar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
       - name: 🐍 Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with:
-          python-version: '3.x'
+          python-version: '3.12'
 
-      - name: 📦 Instalar yamllint
-        run: pip install yamllint
+      - name: 📦 Instalar yamllint y shellcheck
+        run: |
+          pip install yamllint==1.38.0
+          sudo apt-get update && sudo apt-get install -y shellcheck
 
-      - name: 🧪 Validar manifiestos YAML
+      - name: 🧪 Validar manifiestos y workflows YAML
         run: yamllint -c .yamllint.yml .
 
-      - name: ⚙️ Validar sintaxis Bash
+      - name: ⚙️ Validar sintaxis Bash y shellcheck
         run: |
           for f in *.sh; do
             bash -n "$f"
+            shellcheck "$f"
           done

@@ -6,10 +6,12 @@
 
 <!-- Fila 1: Badges Principales -->
 <p align="center">
-  <a href="https://www.cncf.io/training/certification/capa/"><img src="./recursos/insignias/botones/badge-capa.svg" height="26" alt="Certificación CNCF CAPA" /></a>
-  <a href="https://argo-cd.readthedocs.io/"><img src="./recursos/insignias/botones/badge-argocd.svg" height="26" alt="GitOps Argo CD v3.6" /></a>
-  <a href="./00-entorno-kind/README.md"><img src="./recursos/insignias/botones/badge-kind.svg" height="26" alt="Entorno Kind + Kubernetes" /></a>
-  <a href="./LICENSE"><img src="./recursos/insignias/botones/badge-mit.svg" height="26" alt="Licencia MIT" /></a>
+  <a href="https://github.com/edwinbermudez91/argocd/actions/workflows/lint-yaml.yml"><img src="https://github.com/edwinbermudez91/argocd/actions/workflows/lint-yaml.yml/badge.svg" alt="Validar YAML y Scripts" /></a>
+  <a href="https://github.com/edwinbermudez91/argocd/actions/workflows/check-links.yml"><img src="https://github.com/edwinbermudez91/argocd/actions/workflows/check-links.yml/badge.svg" alt="Validar Enlaces" /></a>
+  <a href="https://www.cncf.io/training/certification/capa/"><img src="./recursos/insignias/botones/badge-capa.svg" height="24" alt="Certificación CNCF CAPA" /></a>
+  <a href="https://argo-cd.readthedocs.io/"><img src="./recursos/insignias/botones/badge-argocd.svg" height="24" alt="GitOps Argo CD v3.6" /></a>
+  <a href="./00-entorno-kind/README.md"><img src="./recursos/insignias/botones/badge-kind.svg" height="24" alt="Entorno Kind + Kubernetes" /></a>
+  <a href="./LICENSE"><img src="./recursos/insignias/botones/badge-mit.svg" height="24" alt="Licencia MIT" /></a>
 </p>
 
 <!-- Fila 2: Redes Sociales y Portafolio de Edwin Bermúdez -->
@@ -220,12 +222,24 @@ Banco de **20 preguntas** ponderadas según los porcentajes oficiales del examen
 Para conservar el clúster, basta con cerrar la terminal. Si deseas destruir el laboratorio completo:
 
 ```bash
-kind delete cluster --name argocd-lab --kubeconfig "$PWD/.kubeconfig"
-rm -f .kubeconfig*
+./limpiar.sh
 ```
 
+<details>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>✅ Checklist de Progreso — Certificación CNCF CAPA</b></summary>
+<br>
+
+- [ ] **Módulo 00 · Entorno Kind:** Clúster `argocd-lab` listo con `./preparar.sh` y verificado con `./verificar.sh`.
+- [ ] **Módulo 01 · Argo CD (34%):** `AppProject`, `Application`, `ApplicationSet`, *Sync Waves* y *PreSync Hook*.
+- [ ] **Módulo 02 · Argo Workflows (36%):** `Steps`, `DAG`, `WorkflowTemplate`, `outputs`/`when`/`retry` y `CronWorkflow`.
+- [ ] **Módulo 03 · Argo Rollouts (18%):** Canary, Blue-Green, `AnalysisTemplate` y promoción/rollback automático.
+- [ ] **Módulo 04 · Argo Events (12%):** `EventBus` (NATS), `EventSource` Webhook, `Sensor` con filtros y parámetros hacia Workflows.
+- [ ] **Módulo 05 · Simulacro CAPA:** Completar las 20 preguntas y repasar el cheatsheet de comandos CLI.
+
+</details>
+
 > [!NOTE]
-> Este material es de acceso abierto bajo licencia [MIT](./LICENSE) y complementa el workshop [Fundamentos-Kubernetes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes).
+> Este material es de acceso abierto bajo licencia [MIT](./LICENSE) y complementa el workshop [Fundamentos-Kubernetes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes) · [CONTRIBUTING.md](./CONTRIBUTING.md) · [SECURITY.md](./SECURITY.md).
 
 <details>
 <summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🚀 Ecosistema de Repositorios Relacionados</b></summary>

@@ -1,9 +1,6 @@
 ---
 extends: default
 
-ignore:
-  - ".github/workflows/**"
-
 rules:
   line-length: disable
   document-start: disable
