@@ -1,4 +1,6 @@
-# ⚙️ Módulo 02 · Argo Workflows: Orquestación en Kubernetes (36% CAPA)
+<a id="-módulo-02--argo-workflows-orquestación-en-kubernetes-36-capa"></a>
+
+# <img src="../recursos/titulos/mod-02.svg" width="100%" alt="⚙️ Módulo 02 · Argo Workflows: Orquestación en Kubernetes (36% CAPA)" />
 
 > ⬅️ [Anterior: Módulo 01: Argo CD](../01-argo-cd/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 03: Argo Rollouts](../03-argo-rollouts/README.md) ➡️
 
@@ -6,9 +8,13 @@
 
 ---
 
-## 1. Fundamentos Teóricos (Lo que evalúa CAPA)
+<a id="1-fundamentos-teóricos-lo-que-evalúa-capa"></a>
 
-### Conceptos y CRDs Principales
+## <img src="../recursos/titulos/mod-02-seccion-1.svg" width="100%" alt="1. Fundamentos Teóricos (Lo que evalúa CAPA)" />
+
+<a id="conceptos-y-crds-principales"></a>
+
+### <img src="../recursos/titulos/mod-02-tema-1.svg" width="100%" alt="Conceptos y CRDs Principales" />
 
 | Recurso | Propósito |
 | :--- | :--- |
@@ -17,7 +23,9 @@
 | **`ClusterWorkflowTemplate`** | Igual que `WorkflowTemplate`, pero con alcance a nivel de **todo el clúster**. |
 | **`CronWorkflow`** | Programa la ejecución recurrente de un Workflow usando sintaxis `cron` (ej. `0 * * * *`). |
 
-### Tipos de Templates en Argo Workflows
+<a id="tipos-de-templates-en-argo-workflows"></a>
+
+### <img src="../recursos/titulos/mod-02-tema-2.svg" width="100%" alt="Tipos de Templates en Argo Workflows" />
 
 ![El Workflow puede usar steps, dag, container, script, resource o suspend. En el DAG, lint y test se ejecutan en paralelo antes de build y notify.](../recursos/diagramas/workflows.svg)
 
@@ -42,7 +50,9 @@ flowchart TD
 
 </details>
 
-### Puntos Clave de Examen
+<a id="puntos-clave-de-examen"></a>
+
+### <img src="../recursos/titulos/mod-02-tema-3.svg" width="100%" alt="Puntos Clave de Examen" />
 - **`steps` vs `dag`:**
   - En **`steps`**, una lista de listas (`- -`) indica pasos **secuenciales**; varios elementos dentro de la misma sub-lista (`- - a` seguido de `- b`) corren en **paralelo**.
   - En **`dag`**, cada tarea declara explícitamente `dependencies: [tareaA, tareaB]`. Todas las tareas sin dependencias pendientes corren en paralelo.
@@ -56,14 +66,18 @@ flowchart TD
 
 ---
 
-## 2. Laboratorios Prácticos
+<a id="2-laboratorios-prácticos"></a>
+
+## <img src="../recursos/titulos/mod-02-seccion-2.svg" width="100%" alt="2. Laboratorios Prácticos" />
 
 > [!NOTE]
 > Asegúrate de haber instalado Argo Workflows en el namespace `argo` siguiendo el [Módulo 00](../00-entorno-kind/README.md#1-argo-workflows-argo-namespace) y de tener `export KUBECONFIG="$PWD/.kubeconfig"` desde la raíz del repo.
 
 ---
 
-### 🧪 Lab 2.1 · Steps Secuenciales y Paralelos
+<a id="-lab-21--steps-secuenciales-y-paralelos"></a>
+
+### <img src="../recursos/titulos/lab-2-1.svg" width="100%" alt="🧪 Lab 2.1 · Steps Secuenciales y Paralelos" />
 
 **Objetivo:** Verificar cómo `- -` crea un paso secuencial y `-` dentro del mismo bloque ejecuta Pods en paralelo.  
 Archivo: [`labs/01-hello-steps.yaml`](./labs/01-hello-steps.yaml)
@@ -85,7 +99,9 @@ Archivo: [`labs/01-hello-steps.yaml`](./labs/01-hello-steps.yaml)
 
 ---
 
-### 🧪 Lab 2.2 · Pipeline CI con DAG y Dependencias
+<a id="-lab-22--pipeline-ci-con-dag-y-dependencias"></a>
+
+### <img src="../recursos/titulos/lab-2-2.svg" width="100%" alt="🧪 Lab 2.2 · Pipeline CI con DAG y Dependencias" />
 
 **Objetivo:** Construir un grafo acíclico dirigido donde `build` espera a que `lint` y `test` terminen correctamente.  
 Archivo: [`labs/02-dag-ci-pipeline.yaml`](./labs/02-dag-ci-pipeline.yaml)
@@ -103,7 +119,9 @@ Archivo: [`labs/02-dag-ci-pipeline.yaml`](./labs/02-dag-ci-pipeline.yaml)
 
 ---
 
-### 🧪 Lab 2.3 · `WorkflowTemplate` Reutilizable con Parámetros
+<a id="-lab-23--workflowtemplate-reutilizable-con-parámetros"></a>
+
+### <img src="../recursos/titulos/lab-2-3.svg" width="100%" alt="🧪 Lab 2.3 · WorkflowTemplate Reutilizable con Parámetros" />
 
 **Objetivo:** Definir una plantilla en el namespace `argo` y ejecutarla pasando parámetros dinámicos.  
 Archivo: [`labs/03-workflow-template-parametros.yaml`](./labs/03-workflow-template-parametros.yaml)
@@ -122,7 +140,9 @@ Archivo: [`labs/03-workflow-template-parametros.yaml`](./labs/03-workflow-templa
 
 ---
 
-### 🧪 Lab 2.4 · `outputs.parameters`, Ejecución Condicional (`when`) y `retryStrategy`
+<a id="-lab-24--outputsparameters-ejecución-condicional-when-y-retrystrategy"></a>
+
+### <img src="../recursos/titulos/lab-2-4.svg" width="100%" alt="🧪 Lab 2.4 · outputs.parameters, Ejecución Condicional (when) y retryStrategy" />
 
 **Objetivo:** Pasar un parámetro de salida de un paso a otro, tomar una decisión con `when` y configurar reintentos automáticos.  
 Archivo: [`labs/04-outputs-when-retry.yaml`](./labs/04-outputs-when-retry.yaml)
@@ -140,7 +160,9 @@ Archivo: [`labs/04-outputs-when-retry.yaml`](./labs/04-outputs-when-retry.yaml)
 
 ---
 
-### 🧪 Lab 2.5 · `CronWorkflow` Programado
+<a id="-lab-25--cronworkflow-programado"></a>
+
+### <img src="../recursos/titulos/lab-2-5.svg" width="100%" alt="🧪 Lab 2.5 · CronWorkflow Programado" />
 
 **Objetivo:** Programar la ejecución recurrente de un Workflow evitando ejecuciones solapadas (`concurrencyPolicy: Forbid`).  
 Archivo: [`labs/05-cron-workflow.yaml`](./labs/05-cron-workflow.yaml)

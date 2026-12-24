@@ -1,4 +1,6 @@
-# ⚡ Módulo 04 · Argo Events: Automatización Basada en Eventos (12% CAPA)
+<a id="-módulo-04--argo-events-automatización-basada-en-eventos-12-capa"></a>
+
+# <img src="../recursos/titulos/mod-04.svg" width="100%" alt="⚡ Módulo 04 · Argo Events: Automatización Basada en Eventos (12% CAPA)" />
 
 > ⬅️ [Anterior: Módulo 03: Argo Rollouts](../03-argo-rollouts/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 05: Simulacro CAPA](../05-simulacro-capa/README.md) ➡️
 
@@ -6,9 +8,13 @@
 
 ---
 
-## 1. Fundamentos Teóricos (Lo que evalúa CAPA)
+<a id="1-fundamentos-teóricos-lo-que-evalúa-capa"></a>
 
-### Arquitectura de Argo Events
+## <img src="../recursos/titulos/mod-04-seccion-1.svg" width="100%" alt="1. Fundamentos Teóricos (Lo que evalúa CAPA)" />
+
+<a id="arquitectura-de-argo-events"></a>
+
+### <img src="../recursos/titulos/mod-04-tema-1.svg" width="100%" alt="Arquitectura de Argo Events" />
 
 ![POST /pedido llega al EventSource, viaja por NATS y satisface la dependencia dep-pedido del Sensor. El trigger crea un Workflow en argo.](../recursos/diagramas/events.svg)
 
@@ -35,21 +41,27 @@ flowchart TD
 | **`Sensor`** | Escucha uno o varios eventos (`dependencies`), puede aplicar filtros (`filters.data`, `expr`, `time`) y condiciones lógicas (`conditions`, ej. `dep1 && dep2`), y ejecuta uno o más **`triggers`**. |
 | **`Trigger`** | La acción final cuando se cumplen las dependencias: crear un **Argo Workflow** (`argoWorkflow`), aplicar un recurso K8s (`k8s`), llamar un webhook HTTP, enviar mensaje a Slack, etc. |
 
-### Puntos Clave de Examen
+<a id="puntos-clave-de-examen"></a>
+
+### <img src="../recursos/titulos/mod-04-tema-2.svg" width="100%" alt="Puntos Clave de Examen" />
 - **Orden lógico obligatorio:** Sin un **`EventBus`** saludable (`name: default`), ni el `EventSource` ni el `Sensor` podrán intercambiar eventos.
 - **Dependencias múltiples y Parametrización:** Un `Sensor` puede esperar a que ocurran 2 eventos distintos (`dep-a && dep-b`) e inyectar campos del payload JSON del evento dentro del `Workflow` usando `parameters` (`src.dependencyName`, `src.dataKey`, `dest`).
 - **Seguridad:** Los webhooks pueden validar firmas (ej. `X-Hub-Signature-256` en GitHub) usando un `Secret` de Kubernetes referenciado en el `EventSource`.
 
 ---
 
-## 2. Laboratorios Prácticos
+<a id="2-laboratorios-prácticos"></a>
+
+## <img src="../recursos/titulos/mod-04-seccion-2.svg" width="100%" alt="2. Laboratorios Prácticos" />
 
 > [!NOTE]
 > Asegúrate de haber instalado Argo Events en el namespace `argo-events` siguiendo el [Módulo 00](../00-entorno-kind/README.md#3-argo-events-argo-events-namespace) y Argo Workflows en `argo` (porque los Sensors dispararán Workflows), además de `export KUBECONFIG="$PWD/.kubeconfig"`.
 
 ---
 
-### 🧪 Lab 4.1 · Crear el `EventBus` (NATS JetStream)
+<a id="-lab-41--crear-el-eventbus-nats-jetstream"></a>
+
+### <img src="../recursos/titulos/lab-4-1.svg" width="100%" alt="🧪 Lab 4.1 · Crear el EventBus (NATS JetStream)" />
 
 **Objetivo:** Desplegar el bus de mensajería interno obligatorio sin el cual `EventSource` y `Sensor` no pueden comunicarse.  
 Archivo: [`labs/01-eventbus-nats.yaml`](./labs/01-eventbus-nats.yaml)
@@ -66,7 +78,9 @@ Archivo: [`labs/01-eventbus-nats.yaml`](./labs/01-eventbus-nats.yaml)
 
 ---
 
-### 🧪 Lab 4.2 · Crear un `EventSource` tipo Webhook HTTP
+<a id="-lab-42--crear-un-eventsource-tipo-webhook-http"></a>
+
+### <img src="../recursos/titulos/lab-4-2.svg" width="100%" alt="🧪 Lab 4.2 · Crear un EventSource tipo Webhook HTTP" />
 
 **Objetivo:** Exponer un endpoint HTTP (`POST /pedido` en el puerto `12000`) que convierta peticiones entrantes en CloudEvents.  
 Archivo: [`labs/02-eventsource-webhook.yaml`](./labs/02-eventsource-webhook.yaml)
@@ -83,7 +97,9 @@ Archivo: [`labs/02-eventsource-webhook.yaml`](./labs/02-eventsource-webhook.yaml
 
 ---
 
-### 🧪 Lab 4.3 · Crear un `Sensor` que Dispare un `Workflow`
+<a id="-lab-43--crear-un-sensor-que-dispare-un-workflow"></a>
+
+### <img src="../recursos/titulos/lab-4-3.svg" width="100%" alt="🧪 Lab 4.3 · Crear un Sensor que Dispare un Workflow" />
 
 **Objetivo:** Conectar el evento `pedido` del `EventSource` con un `Trigger` que cree un Argo Workflow automáticamente.  
 Archivo: [`labs/03-sensor-trigger-workflow.yaml`](./labs/03-sensor-trigger-workflow.yaml)
@@ -110,7 +126,9 @@ Archivo: [`labs/03-sensor-trigger-workflow.yaml`](./labs/03-sensor-trigger-workf
 
 ---
 
-### 🧪 Lab 4.4 · `Sensor` con Filtro de Datos (`filters.data`) y Parametrización del Payload
+<a id="-lab-44--sensor-con-filtro-de-datos-filtersdata-y-parametrización-del-payload"></a>
+
+### <img src="../recursos/titulos/lab-4-4.svg" width="100%" alt="🧪 Lab 4.4 · Sensor con Filtro de Datos (filters.data) y Parametrización del Payload" />
 
 **Objetivo:** Filtrar eventos para que **solo** se dispare el Workflow cuando `entorno == "produccion"`, e inyectar el campo `version` del JSON dentro del parámetro del Workflow.  
 Archivo: [`labs/04-sensor-con-filtro-y-parametros.yaml`](./labs/04-sensor-con-filtro-y-parametros.yaml)

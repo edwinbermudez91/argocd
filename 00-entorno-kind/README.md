@@ -1,4 +1,6 @@
-# 🧰 Módulo 00 · Entorno de Laboratorio en Kind
+<a id="-módulo-00--entorno-de-laboratorio-en-kind"></a>
+
+# <img src="../recursos/titulos/mod-00.svg" width="100%" alt="🧰 Módulo 00 · Entorno de Laboratorio en Kind" />
 
 > 🏠 [Inicio](../README.md) · [Siguiente: Módulo 01: Argo CD](../01-argo-cd/README.md) ➡️
 
@@ -6,7 +8,9 @@
 
 ---
 
-## 📋 Prerrequisitos
+<a id="-prerrequisitos"></a>
+
+## <img src="../recursos/titulos/mod-00-seccion-1.svg" width="100%" alt="📋 Prerrequisitos" />
 
 - **Docker** activo (Docker Desktop, OrbStack o Docker Engine)
 - **Bash**, **curl**, **shasum**
@@ -16,7 +20,9 @@
 
 ---
 
-## ⚡ Paso 1: Crear el clúster Kind + Argo CD (`v3.6.7`)
+<a id="-paso-1-crear-el-clúster-kind--argo-cd-v367"></a>
+
+## <img src="../recursos/titulos/mod-00-seccion-2.svg" width="100%" alt="⚡ Paso 1: Crear el clúster Kind + Argo CD (v3.6.7)" />
 
 Desde la raíz del repositorio ejecuta:
 
@@ -31,7 +37,9 @@ kubectl -n argocd get pods
 > [!TIP]
 > El script [`preparar.sh`](../preparar.sh) descarga y verifica por SHA-256 el instalador [`setup-lab.sh`](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-01-arquitectura/0.prepara-tu-laboratorio/setup-lab.sh) de KubeCafé, crea el clúster `argocd-lab` (1 nodo de control-plane apto para workloads) e instala **Argo CD v3.6.7** con `--server-side`.
 
-### Acceso a la UI y CLI de Argo CD
+<a id="acceso-a-la-ui-y-cli-de-argo-cd"></a>
+
+### <img src="../recursos/titulos/mod-00-tema-1.svg" width="100%" alt="Acceso a la UI y CLI de Argo CD" />
 
 ```bash
 # Obtener contraseña inicial de admin
@@ -43,11 +51,15 @@ kubectl -n argocd port-forward svc/argocd-server 8080:443
 
 ---
 
-## 🧩 Paso 2 (Opcional): Instalar los demás componentes CAPA en Kind
+<a id="-paso-2-opcional-instalar-los-demás-componentes-capa-en-kind"></a>
+
+## <img src="../recursos/titulos/mod-00-seccion-3.svg" width="100%" alt="🧩 Paso 2 (Opcional): Instalar los demás componentes CAPA en Kind" />
 
 Cuando avances a los Módulos **02 (Workflows)**, **03 (Rollouts)** y **04 (Events)**, puedes instalarlos en el mismo clúster `argocd-lab`:
 
-### 1. Argo Workflows (`argo` namespace)
+<a id="1-argo-workflows-argo-namespace"></a>
+
+### <img src="../recursos/titulos/mod-00-tema-2.svg" width="100%" alt="1. Argo Workflows (argo namespace)" />
 
 ```bash
 kubectl create namespace argo --dry-run=client -o yaml | kubectl apply -f -
@@ -55,7 +67,9 @@ kubectl apply -n argo -f https://github.com/argoproj/argo-workflows/releases/lat
 kubectl -n argo wait deploy/argo-server --for=condition=Available --timeout=180s
 ```
 
-### 2. Argo Rollouts (`argo-rollouts` namespace)
+<a id="2-argo-rollouts-argo-rollouts-namespace"></a>
+
+### <img src="../recursos/titulos/mod-00-tema-3.svg" width="100%" alt="2. Argo Rollouts (argo-rollouts namespace)" />
 
 ```bash
 kubectl create namespace argo-rollouts --dry-run=client -o yaml | kubectl apply -f -
@@ -63,7 +77,9 @@ kubectl apply -n argo-rollouts -f https://github.com/argoproj/argo-rollouts/rele
 kubectl -n argo-rollouts wait deploy/argo-rollouts --for=condition=Available --timeout=180s
 ```
 
-### 3. Argo Events (`argo-events` namespace)
+<a id="3-argo-events-argo-events-namespace"></a>
+
+### <img src="../recursos/titulos/mod-00-tema-4.svg" width="100%" alt="3. Argo Events (argo-events namespace)" />
 
 ```bash
 kubectl create namespace argo-events --dry-run=client -o yaml | kubectl apply -f -
@@ -73,7 +89,9 @@ kubectl apply -f https://raw.githubusercontent.com/argoproj/argo-events/stable/m
 
 ---
 
-## 🧹 Limpieza del entorno
+<a id="-limpieza-del-entorno"></a>
+
+## <img src="../recursos/titulos/mod-00-seccion-4.svg" width="100%" alt="🧹 Limpieza del entorno" />
 
 Si deseas conservar el clúster, simplemente cierra la terminal. Para destruirlo por completo:
 

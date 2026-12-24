@@ -1,4 +1,6 @@
-# 🎯 Módulo 05 · Simulacro de Examen CNCF CAPA (20 Preguntas)
+<a id="-módulo-05--simulacro-de-examen-cncf-capa-20-preguntas"></a>
+
+# <img src="../recursos/titulos/mod-05.svg" width="100%" alt="🎯 Módulo 05 · Simulacro de Examen CNCF CAPA (20 Preguntas)" />
 
 > ⬅️ [Anterior: Módulo 04: Argo Events](../04-argo-events/README.md) · 🏠 [Inicio](../README.md)
 
@@ -9,7 +11,9 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 ---
 
-## ⚙️ Dominio 1 · Argo Workflows (36% — Preguntas 1 a 7)
+<a id="-dominio-1--argo-workflows-36--preguntas-1-a-7"></a>
+
+## <img src="../recursos/titulos/mod-05-seccion-1.svg" width="100%" alt="⚙️ Dominio 1 · Argo Workflows (36% — Preguntas 1 a 7)" />
 
 1. **¿Qué recurso debes usar si quieres definir una plantilla reutilizable en un único Namespace para invocarla desde varios Workflows?**
 2. **En un template `steps`, ¿cómo haces que dos tareas corran en paralelo?**
@@ -34,7 +38,9 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 ---
 
-## 🔄 Dominio 2 · Argo CD (34% — Preguntas 8 a 14)
+<a id="-dominio-2--argo-cd-34--preguntas-8-a-14"></a>
+
+## <img src="../recursos/titulos/mod-05-seccion-2.svg" width="100%" alt="🔄 Dominio 2 · Argo CD (34% — Preguntas 8 a 14)" />
 
 8. **¿Qué componente de Argo CD clona el repositorio Git y renderiza los manifiestos Helm/Kustomize/YAML?**
 9. **Una aplicación aparece como `Synced` y `Degraded`. ¿Qué significa y qué revisarías primero?**
@@ -59,7 +65,9 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 ---
 
-## 🚀 Dominio 3 · Argo Rollouts (18% — Preguntas 15 a 18)
+<a id="-dominio-3--argo-rollouts-18--preguntas-15-a-18"></a>
+
+## <img src="../recursos/titulos/mod-05-seccion-3.svg" width="100%" alt="🚀 Dominio 3 · Argo Rollouts (18% — Preguntas 15 a 18)" />
 
 15. **¿Cómo expones una nueva versión al 10 % del tráfico antes de promoverla al 100 % en Argo Rollouts?**
 16. **¿Qué ocurre con `setWeight: 10` si NO tienes configurado un Traffic Router (Istio, NGINX, Gateway API)?**
@@ -78,7 +86,9 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 ---
 
-## ⚡ Dominio 4 · Argo Events (12% — Preguntas 19 a 20)
+<a id="-dominio-4--argo-events-12--preguntas-19-a-20"></a>
+
+## <img src="../recursos/titulos/mod-05-seccion-4.svg" width="100%" alt="⚡ Dominio 4 · Argo Events (12% — Preguntas 19 a 20)" />
 
 19. **Describe el flujo completo de recursos para que un webhook HTTP dispare un Argo Workflow.**
 20. **¿Qué recurso permite combinar múltiples eventos (ej. evento A y evento B) y aplicar filtros antes de ejecutar un Trigger?**
@@ -93,7 +103,9 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 ---
 
-## ⚡ Cheatsheet Rápido de Examen CNCF CAPA
+<a id="-cheatsheet-rápido-de-examen-cncf-capa"></a>
+
+## <img src="../recursos/titulos/mod-05-seccion-5.svg" width="100%" alt="⚡ Cheatsheet Rápido de Examen CNCF CAPA" />
 
 | Dominio | Comandos clave | Documentación oficial |
 | :--- | :--- | :--- |

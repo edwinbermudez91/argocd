@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="104" viewBox="0 0 840 104" role="img" aria-label="DOMINIO 3  /  18%  /  PREGUNTAS 15 A 18 · Argo Rollouts">
+  <defs>
+    <linearGradient id="bg">
+      <stop stop-color="#101c33"/>
+      <stop offset="1" stop-color="#091222"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="104" rx="15" fill="url(#bg)"/>
+  <g fill="#7DD3FC">
+    <rect x="22" y="22" width="60" height="60" rx="15"/>
+    <path d="M2 5l7-3 8 3 7-3v19l-7 3-8-3-7 3z M9 2v19 M17 5v19" transform="translate(35 35) scale(1.3)" fill="none" stroke="#0b192e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="103" y="21" width="2" height="62" opacity=".4"/>
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+      <text x="128" y="34" font-size="14" letter-spacing="1.6">DOMINIO 3  /  18%  /  PREGUNTAS 15 A 18</text>
+      <text x="127" y="76" fill="#fff" font-size="32">Argo Rollouts</text>
+    </g>
+  </g>
+</svg>

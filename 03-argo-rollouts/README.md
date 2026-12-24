@@ -1,4 +1,6 @@
-# 🚀 Módulo 03 · Argo Rollouts: Despliegues Progresivos (18% CAPA)
+<a id="-módulo-03--argo-rollouts-despliegues-progresivos-18-capa"></a>
+
+# <img src="../recursos/titulos/mod-03.svg" width="100%" alt="🚀 Módulo 03 · Argo Rollouts: Despliegues Progresivos (18% CAPA)" />
 
 > ⬅️ [Anterior: Módulo 02: Argo Workflows](../02-argo-workflows/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 04: Argo Events](../04-argo-events/README.md) ➡️
 
@@ -6,9 +8,13 @@
 
 ---
 
-## 1. Fundamentos Teóricos (Lo que evalúa CAPA)
+<a id="1-fundamentos-teóricos-lo-que-evalúa-capa"></a>
 
-### `Deployment` vs `Rollout`
+## <img src="../recursos/titulos/mod-03-seccion-1.svg" width="100%" alt="1. Fundamentos Teóricos (Lo que evalúa CAPA)" />
+
+<a id="deployment-vs-rollout"></a>
+
+### <img src="../recursos/titulos/mod-03-tema-1.svg" width="100%" alt="Deployment vs Rollout" />
 
 | Característica | `Deployment` nativo K8s | `Rollout` (Argo Rollouts) |
 | :--- | :--- | :--- |
@@ -17,7 +23,9 @@
 | **Control fino de tráfico** | Solo por proporción de réplicas | Integración con **Gateway API, NGINX, Istio, Traefik, Cilium** |
 | **Rollback automático** | Solo si fallan Probes | Basado en métricas reales (`AnalysisTemplate` / Prometheus / Web) |
 
-### Flujo de Estrategias (Canary vs Blue-Green)
+<a id="flujo-de-estrategias-canary-vs-blue-green"></a>
+
+### <img src="../recursos/titulos/mod-03-tema-2.svg" width="100%" alt="Flujo de Estrategias (Canary vs Blue-Green)" />
 
 ![Canary avanza del 25 al 50 y al 100 por ciento. En blue-green se valida previewService y se promueve la versión a activeService.](../recursos/diagramas/rollouts.svg)
 
@@ -41,7 +49,9 @@ flowchart TD
 
 </details>
 
-### Puntos Clave de Examen
+<a id="puntos-clave-de-examen"></a>
+
+### <img src="../recursos/titulos/mod-03-tema-3.svg" width="100%" alt="Puntos Clave de Examen" />
 - **Canary sin Traffic Router vs con Traffic Router:**
   - **Sin enrutador de tráfico** (solo `Service` de Kubernetes), `setWeight: 25` ajusta la proporción de Pods (ej. 1 de 4 réplicas), lo cual solo **aproxima** el porcentaje según el número de réplicas.
   - **Con Traffic Router** (Istio, NGINX Ingress, Gateway API, etc.), el peso de tráfico es exacto sin necesidad de escalar muchas réplicas.
@@ -58,14 +68,18 @@ flowchart TD
 
 ---
 
-## 2. Laboratorios Prácticos
+<a id="2-laboratorios-prácticos"></a>
+
+## <img src="../recursos/titulos/mod-03-seccion-2.svg" width="100%" alt="2. Laboratorios Prácticos" />
 
 > [!NOTE]
 > Asegúrate de haber instalado Argo Rollouts en el namespace `argo-rollouts` siguiendo el [Módulo 00](../00-entorno-kind/README.md#2-argo-rollouts-argo-rollouts-namespace) y de tener `export KUBECONFIG="$PWD/.kubeconfig"` desde la raíz del repo.
 
 ---
 
-### 🧪 Lab 3.1 · Despliegue Canary con Pausas, Promoción y Rollback (`promote` / `abort`)
+<a id="-lab-31--despliegue-canary-con-pausas-promoción-y-rollback-promote--abort"></a>
+
+### <img src="../recursos/titulos/lab-3-1.svg" width="100%" alt="🧪 Lab 3.1 · Despliegue Canary con Pausas, Promoción y Rollback (promote / abort)" />
 
 **Objetivo:** Desplegar una versión inicial `blue`, disparar un cambio a `green` y observar cómo Argo Rollouts detiene el avance al 25% y al 50% hasta recibir confirmación.  
 Archivo: [`labs/01-rollout-canary.yaml`](./labs/01-rollout-canary.yaml)
@@ -102,7 +116,9 @@ Archivo: [`labs/01-rollout-canary.yaml`](./labs/01-rollout-canary.yaml)
 
 ---
 
-### 🧪 Lab 3.2 · Despliegue Blue-Green (`activeService` y `previewService`)
+<a id="-lab-32--despliegue-blue-green-activeservice-y-previewservice"></a>
+
+### <img src="../recursos/titulos/lab-3-2.svg" width="100%" alt="🧪 Lab 3.2 · Despliegue Blue-Green (activeService y previewService)" />
 
 **Objetivo:** Mantener el tráfico de producción en `kubecafe-active` mientras pruebas la nueva versión en `kubecafe-preview` antes de conmutar.  
 Archivo: [`labs/02-rollout-bluegreen.yaml`](./labs/02-rollout-bluegreen.yaml)
@@ -126,7 +142,9 @@ Archivo: [`labs/02-rollout-bluegreen.yaml`](./labs/02-rollout-bluegreen.yaml)
 
 ---
 
-### 🧪 Lab 3.3 · `AnalysisTemplate` para Verificación Automática
+<a id="-lab-33--analysistemplate-para-verificación-automática"></a>
+
+### <img src="../recursos/titulos/lab-3-3.svg" width="100%" alt="🧪 Lab 3.3 · AnalysisTemplate para Verificación Automática" />
 
 **Objetivo:** Crear la plantilla de análisis HTTP reutilizable que evaluará si una versión nueva responde `200`.  
 Archivo: [`labs/03-analysis-template.yaml`](./labs/03-analysis-template.yaml)
@@ -140,7 +158,9 @@ Archivo: [`labs/03-analysis-template.yaml`](./labs/03-analysis-template.yaml)
 
 ---
 
-### 🧪 Lab 3.4 · Canary con `AnalysisTemplate` Integrado (`AnalysisRun`)
+<a id="-lab-34--canary-con-analysistemplate-integrado-analysisrun"></a>
+
+### <img src="../recursos/titulos/lab-3-4.svg" width="100%" alt="🧪 Lab 3.4 · Canary con AnalysisTemplate Integrado (AnalysisRun)" />
 
 **Objetivo:** Conectar el `Rollout` Canary del Lab 3.1 con el `AnalysisTemplate` del Lab 3.3 para validar métricas automáticamente antes de pasar del 25% al 50%.  
 Archivo: [`labs/04-rollout-canary-con-analisis.yaml`](./labs/04-rollout-canary-con-analisis.yaml)

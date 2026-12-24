@@ -1,4 +1,6 @@
-# 🔄 Módulo 01 · Argo CD: GitOps y Entrega Continua (34% CAPA)
+<a id="-módulo-01--argo-cd-gitops-y-entrega-continua-34-capa"></a>
+
+# <img src="../recursos/titulos/mod-01.svg" width="100%" alt="🔄 Módulo 01 · Argo CD: GitOps y Entrega Continua (34% CAPA)" />
 
 > ⬅️ [Anterior: Módulo 00: Entorno Kind](../00-entorno-kind/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 02: Argo Workflows](../02-argo-workflows/README.md) ➡️
 
@@ -6,15 +8,21 @@
 
 ---
 
-## 1. Fundamentos Teóricos (Lo que evalúa CAPA)
+<a id="1-fundamentos-teóricos-lo-que-evalúa-capa"></a>
 
-### Los 4 Principios GitOps (OpenGitOps)
+## <img src="../recursos/titulos/mod-01-seccion-1.svg" width="100%" alt="1. Fundamentos Teóricos (Lo que evalúa CAPA)" />
+
+<a id="los-4-principios-gitops-opengitops"></a>
+
+### <img src="../recursos/titulos/mod-01-tema-1.svg" width="100%" alt="Los 4 Principios GitOps (OpenGitOps)" />
 1. **Declarativo:** El estado deseado del sistema se describe de forma declarativa (manifiestos YAML, Helm, Kustomize).
 2. **Versionado e Inmutable:** El estado deseado se almacena en Git con historial auditable y posibilidad de `rollback`.
 3. **Aplicado Automáticamente (*Pulled*):** Agentes dentro del clúster (como Argo CD) obtienen el estado desde Git en lugar de depender de scripts externos con `kubectl apply` (*Push*).
 4. **Reconciliado Continuamente:** El controlador compara el estado en Git contra el estado vivo en Kubernetes y corrige o reporta desviaciones (*drift*).
 
-### Arquitectura Interna de Argo CD
+<a id="arquitectura-interna-de-argo-cd"></a>
+
+### <img src="../recursos/titulos/mod-01-tema-2.svg" width="100%" alt="Arquitectura Interna de Argo CD" />
 
 ![El controlador compara manifiestos de Git con el estado de Kubernetes. El servidor y ApplicationSet gestionan recursos mediante la API.](../recursos/diagramas/argo-cd.svg)
 
@@ -42,7 +50,9 @@ flowchart TD
 | **`argocd-application-controller`** | Bucle de reconciliación: compara el estado deseado vs. el estado vivo en Kubernetes, evalúa *Sync* y *Health*, y ejecuta los syncs (`selfHeal`, `prune`). |
 | **`argocd-applicationset-controller`** | Genera automáticamente múltiples recursos `Application` a partir de generadores (`List`, `Git`, `Cluster`, `Matrix`, `Merge`). |
 
-### Conceptos Clave para el Examen
+<a id="conceptos-clave-para-el-examen"></a>
+
+### <img src="../recursos/titulos/mod-01-tema-3.svg" width="100%" alt="Conceptos Clave para el Examen" />
 - **Estado de Sincronización (*Sync Status*):**
   - `Synced`: El estado vivo coincide con el estado renderizado desde Git.
   - `OutOfSync`: Hay diferencias entre Git y el clúster (por cambio en Git o modificación manual en el clúster).
@@ -62,7 +72,9 @@ flowchart TD
 
 ---
 
-## 2. Laboratorios Prácticos Paso a Paso
+<a id="2-laboratorios-prácticos-paso-a-paso"></a>
+
+## <img src="../recursos/titulos/mod-01-seccion-2.svg" width="100%" alt="2. Laboratorios Prácticos Paso a Paso" />
 
 > [!IMPORTANT]
 > Todos los comandos de este módulo se ejecutan desde la **raíz del repositorio** con el clúster activo:
@@ -74,7 +86,9 @@ flowchart TD
 
 ---
 
-### 🧪 Lab 1.1 · Despliegue Declarativo desde Git y Gobernanza con `AppProject`
+<a id="-lab-11--despliegue-declarativo-desde-git-y-gobernanza-con-appproject"></a>
+
+### <img src="../recursos/titulos/lab-1-1.svg" width="100%" alt="🧪 Lab 1.1 · Despliegue Declarativo desde Git y Gobernanza con AppProject" />
 
 **Objetivo:** Comprender cómo `AppProject` delimita qué puede desplegar una `Application` y verificar la primera sincronización desde Git.
 
@@ -96,7 +110,9 @@ flowchart TD
 
 ---
 
-### 🧪 Lab 1.2 · Drift Detection (`OutOfSync`), `selfHeal` y `prune`
+<a id="-lab-12--drift-detection-outofsync-selfheal-y-prune"></a>
+
+### <img src="../recursos/titulos/lab-1-2.svg" width="100%" alt="🧪 Lab 1.2 · Drift Detection (OutOfSync), selfHeal y prune" />
 
 **Objetivo:** Observar la diferencia entre *Health* y *Sync* cuando alguien modifica el clúster manualmente sin pasar por Git.
 
@@ -122,7 +138,9 @@ flowchart TD
 
 ---
 
-### 🧪 Lab 1.3 · Diagnóstico de Fallos (`ComparisonError` e `InvalidSpecError`)
+<a id="-lab-13--diagnóstico-de-fallos-comparisonerror-e-invalidspecerror"></a>
+
+### <img src="../recursos/titulos/lab-1-3.svg" width="100%" alt="🧪 Lab 1.3 · Diagnóstico de Fallos (ComparisonError e InvalidSpecError)" />
 
 **Objetivo:** Identificar exactamente qué componente falla ante un error de Git vs. un error de gobernanza en `AppProject`.
 
@@ -149,7 +167,9 @@ flowchart TD
 
 ---
 
-### 🧪 Lab 1.4 · `ApplicationSet` (List Generator) Multi-Entorno
+<a id="-lab-14--applicationset-list-generator-multi-entorno"></a>
+
+### <img src="../recursos/titulos/lab-1-4.svg" width="100%" alt="🧪 Lab 1.4 · ApplicationSet (List Generator) Multi-Entorno" />
 
 **Objetivo:** Generar automáticamente múltiples `Application` (`guestbook-dev` y `guestbook-staging`) desde una única plantilla.
 
@@ -169,7 +189,9 @@ flowchart TD
 
 ---
 
-### 🧪 Lab 1.5 · Sync Waves (`-1`, `0`, `1`) y Resource Hooks (`PreSync` / `PostSync`)
+<a id="-lab-15--sync-waves--1-0-1-y-resource-hooks-presync--postsync"></a>
+
+### <img src="../recursos/titulos/lab-1-5.svg" width="100%" alt="🧪 Lab 1.5 · Sync Waves (-1, 0, 1) y Resource Hooks (PreSync / PostSync)" />
 
 **Objetivo:** Controlar el orden exacto de despliegue entre ConfigMap, Deployment, Service y Jobs de verificación.
 
