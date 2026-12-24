@@ -89,7 +89,9 @@
 
 ---
 
-## 🗺️ Arquitectura del Ecosistema Argo
+<img src="./recursos/titulos/sec-arquitectura.svg" width="100%" alt="Arquitectura del Ecosistema Argo" />
+
+<br>
 
 ![Events inicia un Workflow que actualiza Git. Argo CD sincroniza el Rollout y Rollouts gestiona la actualización en Kubernetes.](./recursos/diagramas/ecosistema.svg)
 
@@ -111,7 +113,9 @@ flowchart TD
 
 ---
 
-## ⚡ Inicio Rápido (Taller Práctico de Argo CD en 90 min)
+<img src="./recursos/titulos/sec-inicio.svg" width="100%" alt="Inicio Rápido con Argo CD" />
+
+<br>
 
 > [!TIP]
 > Si quieres arrancar directo con la práctica de **Argo CD** en Kind antes de profundizar en los demás módulos, ejecuta los 3 scripts base desde la raíz del repositorio. Necesitas **Docker activo, Bash, `curl`, `shasum`, `kind`, `kubectl` y `helm`**.
@@ -136,7 +140,9 @@ kubectl -n argocd port-forward svc/argocd-server 8080:443
 
 ---
 
-## 🎒 Explorador Interactivo de Módulos (Teoría + Laboratorios)
+<img src="./recursos/titulos/sec-modulos.svg" width="100%" alt="Explorador de Módulos (Teoría + Labs)" />
+
+<br>
 
 <details open>
 <summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🧰 Módulo 00 · Entorno de Laboratorio en Kind</b></summary>
@@ -217,7 +223,9 @@ Banco de **20 preguntas** ponderadas según los porcentajes oficiales del examen
 
 ---
 
-## 🧹 Cierre y Limpieza
+<img src="./recursos/titulos/sec-limpieza.svg" width="100%" alt="Cierre y Limpieza" />
+
+<br>
 
 Para conservar el clúster, basta con cerrar la terminal. Si deseas destruir el laboratorio completo:
 
