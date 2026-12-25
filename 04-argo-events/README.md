@@ -2,11 +2,24 @@
 
 # <img src="../recursos/titulos/mod-04.svg" width="100%" alt="⚡ Módulo 04 · Argo Events: Automatización Basada en Eventos (12% CAPA)" />
 
-> ⬅️ [Anterior: Módulo 03: Argo Rollouts](../03-argo-rollouts/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 05: Simulacro CAPA](../05-simulacro-capa/README.md) ➡️
+> [← 03 · Rollouts](../03-argo-rollouts/README.md) · [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [05 · Simulacro →](../05-simulacro-capa/README.md)
 
 > 🎯 **Peso en el examen CNCF CAPA:** **12%** · Aprende la arquitectura desacoplada de **Argo Events**: **`EventSource` → `EventBus` → `Sensor` → `Trigger`**, cómo filtrar eventos y cómo disparar **Argo Workflows** o recursos de Kubernetes automáticamente.
 
+<a name="indice-modulo"></a>
+
+**En este módulo**
+
+[Fundamentos](#teoria) · [Laboratorios y requisitos](#laboratorios)
+
+- [4.1 · Crear el EventBus con NATS](#lab-4-1)
+- [4.2 · Crear un EventSource con webhook HTTP](#lab-4-2)
+- [4.3 · Disparar un Workflow desde un Sensor](#lab-4-3)
+- [4.4 · Filtros de datos y parámetros del Sensor](#lab-4-4)
+
 ---
+
+<a name="teoria"></a>
 
 <a id="1-fundamentos-teóricos-lo-que-evalúa-capa"></a>
 
@@ -48,7 +61,11 @@ flowchart TD
 - **Dependencias múltiples y Parametrización:** Un `Sensor` puede esperar a que ocurran 2 eventos distintos (`dep-a && dep-b`) e inyectar campos del payload JSON del evento dentro del `Workflow` usando `parameters` (`src.dependencyName`, `src.dataKey`, `dest`).
 - **Seguridad:** Los webhooks pueden validar firmas (ej. `X-Hub-Signature-256` en GitHub) usando un `Secret` de Kubernetes referenciado en el `EventSource`.
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Laboratorios →](#laboratorios)
+
 ---
+
+<a name="laboratorios"></a>
 
 <a id="2-laboratorios-prácticos"></a>
 
@@ -57,7 +74,11 @@ flowchart TD
 > [!NOTE]
 > Asegúrate de haber instalado Argo Events en el namespace `argo-events` siguiendo el [Módulo 00](../00-entorno-kind/README.md#3-argo-events-argo-events-namespace) y Argo Workflows en `argo` (porque los Sensors dispararán Workflows), además de `export KUBECONFIG="$PWD/.kubeconfig"`.
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 4.1 →](#lab-4-1)
+
 ---
+
+<a name="lab-4-1"></a>
 
 <a id="-lab-41--crear-el-eventbus-nats-jetstream"></a>
 
@@ -76,7 +97,11 @@ Archivo: [`labs/01-eventbus-nats.yaml`](./labs/01-eventbus-nats.yaml)
    ```
    **Salida esperada:** `eventbus/default` y pods `eventbus-default-stan-*` o `nats-*` en estado `Running`.
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 4.2 →](#lab-4-2)
+
 ---
+
+<a name="lab-4-2"></a>
 
 <a id="-lab-42--crear-un-eventsource-tipo-webhook-http"></a>
 
@@ -95,7 +120,11 @@ Archivo: [`labs/02-eventsource-webhook.yaml`](./labs/02-eventsource-webhook.yaml
    ```
    **Salida esperada:** aparece el Service `webhook-kubecafe-eventsource-svc` escuchando en el puerto `12000`.
 
+[← Lab 4.1](#lab-4-1) · [↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 4.3 →](#lab-4-3)
+
 ---
+
+<a name="lab-4-3"></a>
 
 <a id="-lab-43--crear-un-sensor-que-dispare-un-workflow"></a>
 
@@ -124,7 +153,11 @@ Archivo: [`labs/03-sensor-trigger-workflow.yaml`](./labs/03-sensor-trigger-workf
    ```
    **Salida esperada:** aparece un Workflow `evento-kubecafe-xxxxx` en estado `Succeeded`.
 
+[← Lab 4.2](#lab-4-2) · [↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 4.4 →](#lab-4-4)
+
 ---
+
+<a name="lab-4-4"></a>
 
 <a id="-lab-44--sensor-con-filtro-de-datos-filtersdata-y-parametrización-del-payload"></a>
 
@@ -158,6 +191,8 @@ Archivo: [`labs/04-sensor-con-filtro-y-parametros.yaml`](./labs/04-sensor-con-fi
    kubectl delete -f 04-argo-events/labs/04-sensor-con-filtro-y-parametros.yaml
    ```
 
+[← Lab 4.3](#lab-4-3) · [↑ Índice del módulo](#indice-modulo)
+
 ---
 
-⬅️ [Anterior: Módulo 03: Argo Rollouts](../03-argo-rollouts/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 05: Simulacro CAPA](../05-simulacro-capa/README.md) ➡️
+[← 03 · Rollouts](../03-argo-rollouts/README.md) · [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [05 · Simulacro →](../05-simulacro-capa/README.md)

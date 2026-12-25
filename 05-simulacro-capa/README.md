@@ -2,14 +2,22 @@
 
 # <img src="../recursos/titulos/mod-05.svg" width="100%" alt="🎯 Módulo 05 · Simulacro de Examen CNCF CAPA (20 Preguntas)" />
 
-> ⬅️ [Anterior: Módulo 04: Argo Events](../04-argo-events/README.md) · 🏠 [Inicio](../README.md)
+> [← 04 · Events](../04-argo-events/README.md) · [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [Cierre del curso →](../README.md#limpieza)
 
 > 📋 **Distribución fiel al temario oficial [CNCF CAPA](https://www.cncf.io/training/certification/capa/):**
 > **Argo Workflows (36%)** · **Argo CD (34%)** · **Argo Rollouts (18%)** · **Argo Events (12%)**
 
 Responde cada pregunta antes de desplegar la solución razonada.
 
+<a name="indice-modulo"></a>
+
+**En este módulo**
+
+[1–7 · Workflows](#workflows) · [8–14 · Argo CD](#cd) · [15–18 · Rollouts](#rollouts) · [19–20 · Events](#events) · [Guía rápida](#repaso)
+
 ---
+
+<a name="workflows"></a>
 
 <a id="-dominio-1--argo-workflows-36--preguntas-1-a-7"></a>
 
@@ -36,7 +44,11 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 </details>
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [8–14 · Argo CD →](#cd)
+
 ---
+
+<a name="cd"></a>
 
 <a id="-dominio-2--argo-cd-34--preguntas-8-a-14"></a>
 
@@ -63,7 +75,11 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 </details>
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [15–18 · Rollouts →](#rollouts)
+
 ---
+
+<a name="rollouts"></a>
 
 <a id="-dominio-3--argo-rollouts-18--preguntas-15-a-18"></a>
 
@@ -84,7 +100,11 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 </details>
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [19–20 · Events →](#events)
+
 ---
+
+<a name="events"></a>
 
 <a id="-dominio-4--argo-events-12--preguntas-19-a-20"></a>
 
@@ -101,7 +121,11 @@ Responde cada pregunta antes de desplegar la solución razonada.
 
 </details>
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Guía rápida →](#repaso)
+
 ---
+
+<a name="repaso"></a>
 
 <a id="-cheatsheet-rápido-de-examen-cncf-capa"></a>
 
@@ -114,6 +138,8 @@ Responde cada pregunta antes de desplegar la solución razonada.
 | **Argo Rollouts (18%)** | `kubectl argo rollouts get rollout <name> --watch` · `kubectl argo rollouts promote <name>` · `kubectl argo rollouts abort <name>` · `kubectl argo rollouts undo <name>` | [Docs Argo Rollouts](https://argo-rollouts.readthedocs.io/) |
 | **Argo Events (12%)** | `kubectl get eventbus,eventsource,sensor -n argo-events` · `kubectl logs -l eventsource-name=<name> -n argo-events` · `kubectl logs -l sensor-name=<name> -n argo-events` | [Docs Argo Events](https://argoproj.github.io/argo-events/) |
 
+[↑ Índice del módulo](#indice-modulo)
+
 ---
 
-⬅️ [Anterior: Módulo 04: Argo Events](../04-argo-events/README.md) · 🏠 [Inicio](../README.md)
+[← 04 · Events](../04-argo-events/README.md) · [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [Cierre del curso →](../README.md#limpieza)

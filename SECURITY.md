@@ -20,3 +20,5 @@ Si detectas una vulnerabilidad, un secreto expuesto o un riesgo de seguridad en 
 
 1. **No abras un Issue público** con los detalles sensibles.
 2. Repórtalo mediante [GitHub Security Advisories](https://github.com/edwinbermudez91/argocd/security/advisories/new) (o contacto privado con el mantenedor `@edwinbermudez91`).
+
+[← Índice del curso](./README.md#indice) · [Inicio](./README.md)

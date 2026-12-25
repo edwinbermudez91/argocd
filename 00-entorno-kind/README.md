@@ -2,11 +2,19 @@
 
 # <img src="../recursos/titulos/mod-00.svg" width="100%" alt="🧰 Módulo 00 · Entorno de Laboratorio en Kind" />
 
-> 🏠 [Inicio](../README.md) · [Siguiente: Módulo 01: Argo CD](../01-argo-cd/README.md) ➡️
+> [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [01 · Argo CD →](../01-argo-cd/README.md)
 
 > 🎯 **Objetivo:** Dejar listo tu clúster **Kind** (`argocd-lab`) con **Argo CD** y aprender a instalar de forma opcional los otros tres proyectos del ecosistema Argo (**Workflows**, **Rollouts** y **Events**) para ejecutar todos los laboratorios de la certificación **CNCF CAPA**.
 
+<a name="indice-modulo"></a>
+
+**En este módulo**
+
+[Prerrequisitos](#requisitos) · [Crear el clúster y acceder a Argo CD](#instalacion) · [Instalar componentes opcionales](#componentes) · [Limpieza](#limpieza)
+
 ---
+
+<a name="requisitos"></a>
 
 <a id="-prerrequisitos"></a>
 
@@ -18,7 +26,11 @@
 - **kubectl** (`kubectl`)
 - **Helm** (`helm`, requerido por el verificador de `setup-lab.sh`)
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Crear el clúster y acceder a Argo CD →](#instalacion)
+
 ---
+
+<a name="instalacion"></a>
 
 <a id="-paso-1-crear-el-clúster-kind--argo-cd-v367"></a>
 
@@ -49,7 +61,11 @@ kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.pas
 kubectl -n argocd port-forward svc/argocd-server 8080:443
 ```
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Instalar componentes opcionales →](#componentes)
+
 ---
+
+<a name="componentes"></a>
 
 <a id="-paso-2-opcional-instalar-los-demás-componentes-capa-en-kind"></a>
 
@@ -87,7 +103,11 @@ kubectl apply -f https://raw.githubusercontent.com/argoproj/argo-events/stable/m
 kubectl apply -f https://raw.githubusercontent.com/argoproj/argo-events/stable/manifests/install-validating-webhook.yaml
 ```
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Limpieza →](#limpieza)
+
 ---
+
+<a name="limpieza"></a>
 
 <a id="-limpieza-del-entorno"></a>
 
@@ -100,6 +120,8 @@ kind delete cluster --name argocd-lab --kubeconfig "$PWD/.kubeconfig"
 rm -f .kubeconfig*
 ```
 
+[↑ Índice del módulo](#indice-modulo)
+
 ---
 
-🏠 [Inicio](../README.md) · [Siguiente: Módulo 01: Argo CD](../01-argo-cd/README.md) ➡️
+[Inicio](../README.md) · [Índice del curso](../README.md#indice) · [01 · Argo CD →](../01-argo-cd/README.md)

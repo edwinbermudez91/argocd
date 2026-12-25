@@ -11,3 +11,5 @@
 2. Verifica que todos los manifiestos YAML sean válidos y que los scripts Bash pasen `bash -n`.
 3. Mantén la coherencia visual (tablas claras, diagramas Mermaid y explicaciones paso a paso en español).
 4. Abre un **Pull Request** describiendo el cambio y cómo lo probaste en Kind.
+
+[← Índice del curso](./README.md#indice) · [Inicio](./README.md)

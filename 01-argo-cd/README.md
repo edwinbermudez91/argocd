@@ -2,11 +2,25 @@
 
 # <img src="../recursos/titulos/mod-01.svg" width="100%" alt="🔄 Módulo 01 · Argo CD: GitOps y Entrega Continua (34% CAPA)" />
 
-> ⬅️ [Anterior: Módulo 00: Entorno Kind](../00-entorno-kind/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 02: Argo Workflows](../02-argo-workflows/README.md) ➡️
+> [← 00 · Entorno Kind](../00-entorno-kind/README.md) · [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [02 · Workflows →](../02-argo-workflows/README.md)
 
 > 🎯 **Peso en el examen CNCF CAPA:** **34%** · Aprende los principios GitOps, la arquitectura interna de Argo CD, la diferencia entre *Sync* y *Health*, control de acceso con `AppProject`, `ApplicationSet`, *Sync Waves* y *Resource Hooks*, además de los laboratorios prácticos en Kind.
 
+<a name="indice-modulo"></a>
+
+**En este módulo**
+
+[Fundamentos](#teoria) · [Laboratorios y requisitos](#laboratorios)
+
+- [1.1 · Despliegue desde Git con AppProject](#lab-1-1)
+- [1.2 · OutOfSync, selfHeal y prune](#lab-1-2)
+- [1.3 · ComparisonError e InvalidSpecError](#lab-1-3)
+- [1.4 · ApplicationSet para varios entornos](#lab-1-4)
+- [1.5 · Sync Waves y hooks PreSync y PostSync](#lab-1-5)
+
 ---
+
+<a name="teoria"></a>
 
 <a id="1-fundamentos-teóricos-lo-que-evalúa-capa"></a>
 
@@ -70,7 +84,11 @@ flowchart TD
   - `PostSync`: Después de que los recursos alcanzan `Healthy` (ej. pruebas smoke o notificación).
   - `SyncFail`: Solo si la sincronización falla.
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Laboratorios →](#laboratorios)
+
 ---
+
+<a name="laboratorios"></a>
 
 <a id="2-laboratorios-prácticos-paso-a-paso"></a>
 
@@ -84,7 +102,11 @@ flowchart TD
 > kubectl config current-context   # Salida esperada: kind-argocd-lab
 > ```
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 1.1 →](#lab-1-1)
+
 ---
+
+<a name="lab-1-1"></a>
 
 <a id="-lab-11--despliegue-declarativo-desde-git-y-gobernanza-con-appproject"></a>
 
@@ -108,7 +130,11 @@ flowchart TD
    ```
    **Salida esperada:** 1 réplica `Running` de `guestbook-ui` y el SHA `8088f4c0d970abb09e250248cc97e35623447cb5`.
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 1.2 →](#lab-1-2)
+
 ---
+
+<a name="lab-1-2"></a>
 
 <a id="-lab-12--drift-detection-outofsync-selfheal-y-prune"></a>
 
@@ -136,7 +162,11 @@ flowchart TD
    kubectl -n argocd patch application visitas --type merge -p '{"spec":{"syncPolicy":null}}'
    ```
 
+[← Lab 1.1](#lab-1-1) · [↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 1.3 →](#lab-1-3)
+
 ---
+
+<a name="lab-1-3"></a>
 
 <a id="-lab-13--diagnóstico-de-fallos-comparisonerror-e-invalidspecerror"></a>
 
@@ -165,7 +195,11 @@ flowchart TD
    bash verificar.sh
    ```
 
+[← Lab 1.2](#lab-1-2) · [↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 1.4 →](#lab-1-4)
+
 ---
+
+<a name="lab-1-4"></a>
 
 <a id="-lab-14--applicationset-list-generator-multi-entorno"></a>
 
@@ -187,7 +221,11 @@ flowchart TD
    kubectl delete -f 01-argo-cd/labs/01-applicationset-list.yaml
    ```
 
+[← Lab 1.3](#lab-1-3) · [↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 1.5 →](#lab-1-5)
+
 ---
+
+<a name="lab-1-5"></a>
 
 <a id="-lab-15--sync-waves--1-0-1-y-resource-hooks-presync--postsync"></a>
 
@@ -220,6 +258,8 @@ flowchart TD
    kubectl delete -f 01-argo-cd/labs/02-presync-hook-job.yaml
    ```
 
+[← Lab 1.4](#lab-1-4) · [↑ Índice del módulo](#indice-modulo)
+
 ---
 
-⬅️ [Anterior: Módulo 00: Entorno Kind](../00-entorno-kind/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 02: Argo Workflows](../02-argo-workflows/README.md) ➡️
+[← 00 · Entorno Kind](../00-entorno-kind/README.md) · [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [02 · Workflows →](../02-argo-workflows/README.md)

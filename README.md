@@ -30,6 +30,8 @@
   <sub>🔗 Basado en el estilo y entorno de laboratorio de <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes"><b>Fundamentos-Kubernetes</b></a>.</sub>
 </p>
 
+<a name="indice"></a>
+
 <!-- Barra Limpia de Módulos del Curso -->
 <p align="center">
   <a href="./00-entorno-kind/README.md"><img src="./recursos/insignias/botones/mod-00.svg" height="24" alt="00 Entorno Kind" /></a>
@@ -41,6 +43,8 @@
 </p>
 
 </div>
+
+[Preparar el entorno](./00-entorno-kind/README.md) · [Arquitectura](#arquitectura) · [Inicio rápido](#inicio-rapido) · [Temario](#temario) · [Limpieza](#limpieza)
 
 <table align="center">
   <tr>
@@ -62,8 +66,8 @@
       • <a href="./sincronizar.sh"><code>sincronizar.sh</code></a> — Sync de <code>visitas</code><br>
       • <a href="./verificar.sh"><code>verificar.sh</code></a> — Verificación de estado<br>
       • <a href="./proyecto.yaml"><code>proyecto.yaml</code></a> &amp; <a href="./aplicacion.yaml"><code>aplicacion.yaml</code></a><br>
-      • <a href="./01-argo-cd/labs">Labs Argo CD</a> · <a href="./02-argo-workflows/labs">Labs Workflows</a><br>
-      • <a href="./03-argo-rollouts/labs">Labs Rollouts</a> · <a href="./04-argo-events/labs">Labs Events</a>
+      • <a href="./01-argo-cd/README.md#laboratorios">Labs Argo CD</a> · <a href="./02-argo-workflows/README.md#laboratorios">Labs Workflows</a><br>
+      • <a href="./03-argo-rollouts/README.md#laboratorios">Labs Rollouts</a> · <a href="./04-argo-events/README.md#laboratorios">Labs Events</a>
     </td>
     <td valign="top">
       • <a href="https://www.cncf.io/training/certification/capa/">Temario Oficial CNCF CAPA</a><br>
@@ -87,7 +91,11 @@
 > | **Argo Rollouts** | **18 %** | Despliegues progresivos **Canary** y **Blue-Green**, `AnalysisTemplate`, `AnalysisRun` y Traffic Routers | [Ir al Módulo 03](./03-argo-rollouts/README.md) |
 > | **Argo Events** | **12 %** | `EventSource`, `EventBus` (NATS), `Sensor`, filtros y `Trigger` hacia Workflows/K8s | [Ir al Módulo 04](./04-argo-events/README.md) |
 
+[↑ Índice del curso](#indice)
+
 ---
+
+<a name="arquitectura"></a>
 
 <img src="./recursos/titulos/sec-arquitectura.svg" width="100%" alt="Arquitectura del Ecosistema Argo" />
 
@@ -111,7 +119,11 @@ flowchart TD
 
 </details>
 
+[↑ Índice del curso](#indice)
+
 ---
+
+<a name="inicio-rapido"></a>
 
 <img src="./recursos/titulos/sec-inicio.svg" width="100%" alt="Inicio Rápido con Argo CD" />
 
@@ -138,7 +150,11 @@ kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.pas
 kubectl -n argocd port-forward svc/argocd-server 8080:443
 ```
 
+[↑ Índice del curso](#indice)
+
 ---
+
+<a name="temario"></a>
 
 <img src="./recursos/titulos/sec-modulos.svg" width="100%" alt="Explorador de Módulos (Teoría + Labs)" />
 
@@ -221,7 +237,11 @@ Banco de **20 preguntas** ponderadas según los porcentajes oficiales del examen
 
 </details>
 
+[↑ Índice del curso](#indice)
+
 ---
+
+<a name="limpieza"></a>
 
 <img src="./recursos/titulos/sec-limpieza.svg" width="100%" alt="Cierre y Limpieza" />
 
@@ -260,3 +280,5 @@ Para conservar el clúster, basta con cerrar la terminal. Si deseas destruir el 
 | [**📊 `labs-observabilidad`**](https://github.com/edwinbermudez91/labs-observabilidad) | Laboratorios de observabilidad con Prometheus, Grafana, Cilium y Gateway API. |
 
 </details>
+
+[↑ Índice del curso](#indice) · [Contribuir](./CONTRIBUTING.md) · [Seguridad](./SECURITY.md)

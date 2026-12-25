@@ -2,11 +2,24 @@
 
 # <img src="../recursos/titulos/mod-03.svg" width="100%" alt="🚀 Módulo 03 · Argo Rollouts: Despliegues Progresivos (18% CAPA)" />
 
-> ⬅️ [Anterior: Módulo 02: Argo Workflows](../02-argo-workflows/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 04: Argo Events](../04-argo-events/README.md) ➡️
+> [← 02 · Workflows](../02-argo-workflows/README.md) · [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [04 · Events →](../04-argo-events/README.md)
 
 > 🎯 **Peso en el examen CNCF CAPA:** **18%** · Aprende por qué un `Deployment` estándar no ofrece control granular de tráfico ni promoción basada en métricas, y domina **Canary**, **Blue-Green**, **`AnalysisTemplate`** y **Traffic Management**.
 
+<a name="indice-modulo"></a>
+
+**En este módulo**
+
+[Fundamentos](#teoria) · [Laboratorios y requisitos](#laboratorios)
+
+- [3.1 · Canary, pausas, promoción y reversión](#lab-3-1)
+- [3.2 · Blue-green y servicios de vista previa](#lab-3-2)
+- [3.3 · Verificación con AnalysisTemplate](#lab-3-3)
+- [3.4 · Canary con AnalysisTemplate y AnalysisRun](#lab-3-4)
+
 ---
+
+<a name="teoria"></a>
 
 <a id="1-fundamentos-teóricos-lo-que-evalúa-capa"></a>
 
@@ -66,7 +79,11 @@ flowchart TD
   - `set image <nombre> <cont>=<imagen:tag>`
   - `promote <nombre>` / `abort <nombre>` / `undo <nombre>`
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Laboratorios →](#laboratorios)
+
 ---
+
+<a name="laboratorios"></a>
 
 <a id="2-laboratorios-prácticos"></a>
 
@@ -75,7 +92,11 @@ flowchart TD
 > [!NOTE]
 > Asegúrate de haber instalado Argo Rollouts en el namespace `argo-rollouts` siguiendo el [Módulo 00](../00-entorno-kind/README.md#2-argo-rollouts-argo-rollouts-namespace) y de tener `export KUBECONFIG="$PWD/.kubeconfig"` desde la raíz del repo.
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 3.1 →](#lab-3-1)
+
 ---
+
+<a name="lab-3-1"></a>
 
 <a id="-lab-31--despliegue-canary-con-pausas-promoción-y-rollback-promote--abort"></a>
 
@@ -114,7 +135,11 @@ Archivo: [`labs/01-rollout-canary.yaml`](./labs/01-rollout-canary.yaml)
    kubectl delete -f 03-argo-rollouts/labs/01-rollout-canary.yaml
    ```
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 3.2 →](#lab-3-2)
+
 ---
+
+<a name="lab-3-2"></a>
 
 <a id="-lab-32--despliegue-blue-green-activeservice-y-previewservice"></a>
 
@@ -140,7 +165,11 @@ Archivo: [`labs/02-rollout-bluegreen.yaml`](./labs/02-rollout-bluegreen.yaml)
    ```
    **Salida esperada:** hashes de ReplicaSet distintos hasta que ejecutes `promote`.
 
+[← Lab 3.1](#lab-3-1) · [↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 3.3 →](#lab-3-3)
+
 ---
+
+<a name="lab-3-3"></a>
 
 <a id="-lab-33--analysistemplate-para-verificación-automática"></a>
 
@@ -156,7 +185,11 @@ Archivo: [`labs/03-analysis-template.yaml`](./labs/03-analysis-template.yaml)
    ```
    **Salida esperada:** `tasa-exito-http` listado en `aula`.
 
+[← Lab 3.2](#lab-3-2) · [↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 3.4 →](#lab-3-4)
+
 ---
+
+<a name="lab-3-4"></a>
 
 <a id="-lab-34--canary-con-analysistemplate-integrado-analysisrun"></a>
 
@@ -182,6 +215,8 @@ Archivo: [`labs/04-rollout-canary-con-analisis.yaml`](./labs/04-rollout-canary-c
    kubectl delete -f 03-argo-rollouts/labs/02-rollout-bluegreen.yaml
    ```
 
+[← Lab 3.3](#lab-3-3) · [↑ Índice del módulo](#indice-modulo)
+
 ---
 
-⬅️ [Anterior: Módulo 02: Argo Workflows](../02-argo-workflows/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 04: Argo Events](../04-argo-events/README.md) ➡️
+[← 02 · Workflows](../02-argo-workflows/README.md) · [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [04 · Events →](../04-argo-events/README.md)

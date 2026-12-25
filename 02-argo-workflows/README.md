@@ -2,11 +2,25 @@
 
 # <img src="../recursos/titulos/mod-02.svg" width="100%" alt="⚙️ Módulo 02 · Argo Workflows: Orquestación en Kubernetes (36% CAPA)" />
 
-> ⬅️ [Anterior: Módulo 01: Argo CD](../01-argo-cd/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 03: Argo Rollouts](../03-argo-rollouts/README.md) ➡️
+> [← 01 · Argo CD](../01-argo-cd/README.md) · [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [03 · Rollouts →](../03-argo-rollouts/README.md)
 
 > 🎯 **Peso en el examen CNCF CAPA:** **36%** (el dominio de mayor peso). Aprende a diseñar pipelines nativos de Kubernetes donde **cada paso es un Pod**, usando `Steps`, `DAG`, parámetros, artefactos, `WorkflowTemplate` y `CronWorkflow`.
 
+<a name="indice-modulo"></a>
+
+**En este módulo**
+
+[Fundamentos](#teoria) · [Laboratorios y requisitos](#laboratorios)
+
+- [2.1 · Pasos secuenciales y paralelos](#lab-2-1)
+- [2.2 · Pipeline de CI con DAG y dependencias](#lab-2-2)
+- [2.3 · WorkflowTemplate con parámetros](#lab-2-3)
+- [2.4 · Salidas, condiciones y reintentos](#lab-2-4)
+- [2.5 · Programar un CronWorkflow](#lab-2-5)
+
 ---
+
+<a name="teoria"></a>
 
 <a id="1-fundamentos-teóricos-lo-que-evalúa-capa"></a>
 
@@ -64,7 +78,11 @@ flowchart TD
   - `podGC` (`OnPodCompletion`, `OnPodSuccess`, `OnWorkflowCompletion`, `OnWorkflowSuccess`) y `ttlStrategy`: Controlan cuándo se eliminan los Pods/Workflows terminados para no saturar `etcd`.
   - `when`: Ejecución condicional (ej. `when: "{{steps.test.outputs.result}} == ok"`).
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Laboratorios →](#laboratorios)
+
 ---
+
+<a name="laboratorios"></a>
 
 <a id="2-laboratorios-prácticos"></a>
 
@@ -73,7 +91,11 @@ flowchart TD
 > [!NOTE]
 > Asegúrate de haber instalado Argo Workflows en el namespace `argo` siguiendo el [Módulo 00](../00-entorno-kind/README.md#1-argo-workflows-argo-namespace) y de tener `export KUBECONFIG="$PWD/.kubeconfig"` desde la raíz del repo.
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 2.1 →](#lab-2-1)
+
 ---
+
+<a name="lab-2-1"></a>
 
 <a id="-lab-21--steps-secuenciales-y-paralelos"></a>
 
@@ -97,7 +119,11 @@ Archivo: [`labs/01-hello-steps.yaml`](./labs/01-hello-steps.yaml)
    ```
    **Salida esperada:** `pruebas-unitarias` y `escaneo-seguridad` tienen timestamps de inicio simultáneos, después de `preparar-grano` y antes de `empaquetar`.
 
+[↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 2.2 →](#lab-2-2)
+
 ---
+
+<a name="lab-2-2"></a>
 
 <a id="-lab-22--pipeline-ci-con-dag-y-dependencias"></a>
 
@@ -117,7 +143,11 @@ Archivo: [`labs/02-dag-ci-pipeline.yaml`](./labs/02-dag-ci-pipeline.yaml)
    ```
    **Salida esperada:** `lint` y `test` corren primero en paralelo; luego `build`; al final `notify`.
 
+[← Lab 2.1](#lab-2-1) · [↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 2.3 →](#lab-2-3)
+
 ---
+
+<a name="lab-2-3"></a>
 
 <a id="-lab-23--workflowtemplate-reutilizable-con-parámetros"></a>
 
@@ -138,7 +168,11 @@ Archivo: [`labs/03-workflow-template-parametros.yaml`](./labs/03-workflow-templa
    ```
    **Salida esperada:** el contenedor imprime `Hola Edwin, preparando certificación CAPA!`.
 
+[← Lab 2.2](#lab-2-2) · [↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 2.4 →](#lab-2-4)
+
 ---
+
+<a name="lab-2-4"></a>
 
 <a id="-lab-24--outputsparameters-ejecución-condicional-when-y-retrystrategy"></a>
 
@@ -158,7 +192,11 @@ Archivo: [`labs/04-outputs-when-retry.yaml`](./labs/04-outputs-when-retry.yaml)
    ```
    **Salida esperada:** solo se crea el Pod `publicar-produccion` (porque `estado == aprobado`), mientras que `descartar-lote` queda omitido (*Skipped*).
 
+[← Lab 2.3](#lab-2-3) · [↑ Índice del módulo](#indice-modulo) · [Índice del curso](../README.md#indice) · [Lab 2.5 →](#lab-2-5)
+
 ---
+
+<a name="lab-2-5"></a>
 
 <a id="-lab-25--cronworkflow-programado"></a>
 
@@ -181,6 +219,8 @@ Archivo: [`labs/05-cron-workflow.yaml`](./labs/05-cron-workflow.yaml)
    kubectl delete -f 02-argo-workflows/labs/05-cron-workflow.yaml
    ```
 
+[← Lab 2.4](#lab-2-4) · [↑ Índice del módulo](#indice-modulo)
+
 ---
 
-⬅️ [Anterior: Módulo 01: Argo CD](../01-argo-cd/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Módulo 03: Argo Rollouts](../03-argo-rollouts/README.md) ➡️
+[← 01 · Argo CD](../01-argo-cd/README.md) · [Inicio](../README.md) · [Índice del curso](../README.md#indice) · [03 · Rollouts →](../03-argo-rollouts/README.md)
